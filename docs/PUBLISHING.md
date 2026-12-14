@@ -2,7 +2,7 @@
 
 当前状态：插件 v1.0.0 已在当前 DSH profile 安装并启用；另已用临时 `DSH_HOME` 的干净 profile 从 `.tgz` 安装成功，并用 `--dump-config` 确认组合配置包含本插件。
 
-公开仓库为 <https://github.com/suger93c-sudo/dsh-rental-advisor>，`main` 与 tag `v1.0.0` 已推送。GitHub Release 已创建，附有 `.tgz`、`.zip` 和 `SHA256SUMS.txt`；仓库已添加 `dsh-plugin` 等 topic。尚未完成的是社区目录收录：仓库创建未满 1 天，当前还不能通过提交门槛。
+公开仓库为 <https://github.com/suger93c-sudo/dsh-rental-advisor>，`main` 与 tag `v1.0.0` 已推送。GitHub Release 已创建，附有 `.tgz`、`.zip` 和 `SHA256SUMS.txt`；仓库已添加 `dsh-plugin` 等 topic。社区目录收录 PR 已提交：[awesome-dsh-plugin#23067](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/23067)。PR 目前只有一项新增文件，尚未被收录：仓库创建未满 1 天，且首次贡献者的 PR 工作流需由目录维护者批准后才会运行。
 
 ## 1. 准备 GitHub 仓库
 
@@ -54,7 +54,7 @@ tarball: https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v
 
 对应文件路径应为 `data/plugins/suger93c-sudo__dsh-rental-advisor.yml`。
 
-待仓库创建满 1 天后，将上面这份 YAML 作为唯一新增文件提交到社区仓库。`release/awesome-dsh-plugin/` 中已有同一份文件的待提交副本。条目里的图标是仓库内的 180px 位图（社区目录只接受 GitHub 托管的位图），`tarball` 是固定到 `v1.0.0` tag 的 GitHub Release 下载地址。
+上面这份 YAML 已作为唯一新增文件提交到社区仓库的 PR #23067。条目里的图标是仓库内的 180px 位图（社区目录只接受 GitHub 托管的位图），`tarball` 是固定到 `v1.0.0` tag 的 GitHub Release 下载地址。仓库满 1 天后，目录的定时复检会自动重跑「Submission gate」；无需为了刷新年龄而空提交或重开 PR。最终是否收录由目录维护者审核决定。
 
 ## 4. 上架后复核
 
