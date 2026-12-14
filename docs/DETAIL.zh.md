@@ -20,7 +20,7 @@
 
 1. **条件**：`criteria` 存在当前会话状态里；助手根据用户的话增量调用 `rental_search({criteria:{...}})`，省略字段保留旧值，`null` / `[]` 清除。
 2. **抓取**：`RentalService._fetchAll` 并行请求三个来源适配器，各自返回归一化房源、页数、成功/失败和页内总数。结果缓存在会话候选池中。
-3. **评估**：`evaluateCandidate` 只按可核对的条件做硬过滤（预算、区、租赁方式、数量区间、必须/不想要项、看图硬结论、高德超时）；未知值会带 caution 而非静默排除。
+3. **评估**：`evaluateCandidate` 只按可核对的条件做硬过滤（预算、区、租赁方式、数量区间、必须/不想要项、看图硬结论、高德路线核验出的超时）；未知值会带 caution 而非静默排除。没有高德核验时的免费通勤粗估只参与排序，不会作为超时淘汰依据。
 4. **排序**：`rankCandidates` 在内部按主要/次要类型、廉价相对值指标、偏好项和 caution 数计算 score。`publicRank` 是公开字段白名单，明确不返回 score、value index、中位数等内部数字。
 5. **展示前看图**：如果存在 `imageNeeds` 且无法由文字确认，结果 `presentationReady=false`，返回 `inspectionQueue`。助手必须先调用 `rental_inspect_images` 把照片带入对话，再用 `rental_record_image_finding` 记录证据，最后重新 `rental_search`。没有照片、下载失败或看不出来时不能猜测“有/没有”。
 6. **展示**：每轮最多 8 张卡；`presentationReady=true` 时服务会下载并保存各候选的真实封面图，`rental_search` 的工具渲染把它们作为图片块随结果带入，并在文本中给出 `imageAttachmentId`、`image`、`commuteText`。下载/保存失败的结果带 `imageError`，不伪造图片。`previouslyShown` 基于已推荐集合；`newBatch:true` 只从没推荐过的房源中补足。`coverageSummary` 和 warnings 与结果一起提供，避免“静默不全”。
@@ -40,7 +40,7 @@
 
 | 工具 | 用途 | 关键点 |
 | --- | --- | --- |
-| `rental_search` | 评估/排序/返回候选 | `criteria` 增量；`refresh` 默认 false；`newBatch` 换一批；`pagesPerSource` 1–5；输出含 `status`、`presentationReady`、`results`、`inspectionQueue`、`coverageSummary`、`commuteReport`；就绪结果会带真实封面图片块、`commuteText` 与 `commuteTimes` |
+| `rental_search` | 评估/排序/返回候选 | `criteria` 增量；`refresh` 默认 false；`newBatch` 换一批；`pagesPerSource` 1–5；输出含 `status`、`presentationReady`、`results`、`inspectionQueue`、`coverageSummary`、`commuteReport`；就绪结果会带真实封面图片块、`commuteText` 与 `commuteTimes`（含估算标记） |
 | `rental_inspect_images` | 把某套房源的 1–6 张图带入对话 | `listingId` 来自候选卡/候选池；可用 `startIndex`、`limit` 翻页；图像以 `image` 内容块返回，另有 `nextStartIndex`、`hasMore` |
 | `rental_record_image_finding` | 记录对图片面的观察 | `visible` / `not_visible` / `suspected` / `unknown`；`not_visible` 只有 `confidence=high` 且证据充分时才在下次搜索硬排除；`suspected` 或 `low` 保留并提示未确认 |
 | `rental_reset` | 清空当前会话的找房状态 | 返回 `openingQuestion`（新版三行开场白）；assistant 原样发给用户并等回答 |
@@ -54,7 +54,15 @@
 - `mustHave`、`mustNotHave`、`preferred`：中文条件短语；“客厅/独立卫浴”出现在 `mustHave` 时会自动加入 `imageNeeds`。
 - `imageNeeds`：`living_room` / `private_bathroom`。
 - `primaryType`、`secondaryType`：`commute`、`value`、`quality`、`shared`、`shortTerm`。
-- `commute`：`{ origin, destination, anchor: work|home, mode: transit|driving|both, maxMinutes }`。`origin` 是现住址或当前位置，`destination` 是公司/学校；`anchor` 决定按哪一端的通勤距离排序以及 `maxMinutes` 上限约束哪一端（只有 `origin` 时默认 `home`，否则 `work`）。两个地址都提供时分别核验到公司、到现住址的公交/驾车路线。`maxMinutes` 只有对应的高德路线查询成功时才执行硬过滤；配置高德 Key 后每轮只对预排名靠前的一小批候选（默认最多 24 套）查询，其余明确标为未核验。插件不会从浏览器取定位；只使用用户文字提供的地址。
+- `commute`：`{ origin, destination, anchor: work|home, mode: transit|driving|both, maxMinutes }`。`origin` 是现住址或当前位置，`destination` 是公司/学校；`anchor` 决定按哪一端的通勤距离排序以及 `maxMinutes` 上限针对哪一端（只有 `origin` 时默认 `home`，否则 `work`）。两个地址都提供时分别计算到公司、到现住址的公交/驾车路线。`maxMinutes` 只有对应的高德路线核验成功时才执行硬过滤；配置高德 Key 后每轮只对预排名靠前的一小批候选（默认最多 24 套）查询，其余明确标为未核验。没有高德 Key 时自动使用免费地图粗估，详见下一节。插件不会从浏览器取定位；只使用用户文字提供的地址。
+
+### 通勤：默认免费粗估与可选高德核验
+
+- 未配置 `amapKey` 时，`lib/free-commute.js` 使用公开的 Photon（komoot，基于 OpenStreetMap）定位地址和小区，用 FOSSGIS 的公共 OSRM 路网接口取得自由流驾车距离/时间；公交时间按道路里程换算成有意偏宽的区间。候选定位顺序为：已有经纬度（如 Wellcee）→ 小区名 → 商圈名 → 所在区中心兜底。`commuteReport.originAddress/destinationAddress` 给出实际匹配到的地点，可能只是邻近地名，因此只能算粗估。
+- 估算结果带 `commuteTimes.estimated: true`、`commuteReport.engine: "osm-estimate"`、`report.estimated: true`（以及 `configured:false`、贡献者归属）。公交会有 `transitMinutesMin/Max` 与中间参考值 `transitMinutes`；驾车只有分钟和距离。它们不包含实时拥堵、班次、换乘或步行接驳，不能称为实际路线或高德核验。
+- **估算只用于排序，不用于硬过滤**：即使估算时间超过 `maxMinutes`，候选也保留，`cautions` 会明确写“免费地图估算…不用于上限硬筛选”。只有没有 `estimated` 标记的高德核验结果才会触发通勤超时排除。
+- 这些公共接口无需 Key，但要求合理使用且不保证可用性。插件对地理编码和路由请求做了请求间隔与会话内缓存，最多预估 24 套候选；定位或路由失败时写 `commuteReport.error` / `commuteTimes.message`，不会编造。
+- 配置 `amapKey` 时优先走原来的高德路径并保留更准确的路线/换乘/费用字段；`amap.js` 与免费估算都在每轮只处理按无通勤条件预排名靠前的一小批候选（默认最多 24 套），其余候选标为未核验/未估算。
 
 ### 结果状态
 
@@ -72,16 +80,16 @@
 
 - 平台账号、密码、cookie 从不索取、不保存；没有登录流程。
 - 只在宿主进程内存保存 `Map<sessionId, state>`；按会话隔离。重载插件/重启进程会丢失；没有跨会话用户画像或长期偏好。
-- 发送给来源站的只有普通列表/详情/图片 GET 请求；发送给高德的只有用户给的现住址/公司地址文本，以及候选已有的经纬度或由区/商圈/小区拼出的地址查询。
+- 发送给来源站的只有普通列表/详情/图片 GET 请求。未配置高德 Key 的默认粗估会把用户提供的现住址/公司地址文本、候选已有的经纬度，或由区/商圈/小区拼出的查询发给公开的 Photon 与 FOSSGIS OSRM 服务；配置高德 Key 后这些信息发给高德。请勿提供不希望向这些服务发送的敏感地址。
 - 日志不写用户条件到持久文件。异常只返回简短错误文本。
 
 ## 配置
 
-宿主进程变量 `AMAP_WEB_SERVICE_KEY` / `AMAP_WEB_KEY`，或插件配置 `amapKey` / `amap_key`。Key 缺失、超配额、地址解析失败或路线请求失败时，结果会带 `commuteReport.error` 或每套房的 `commuteTimes.message`，不会伪造通勤值。`commuteReport` 区分 `anchor`、两端地址、可选一端失败时的 warnings 和 `checked`；`commuteText` 只汇总确实返回的分钟数。
+默认不需要任何 Key。可选的高德配置走宿主进程变量 `AMAP_WEB_SERVICE_KEY` / `AMAP_WEB_KEY`，或插件配置 `amapKey` / `amap_key`。Key 缺失时会使用免费粗估；高德超配额、地址解析失败或路线请求失败时，结果会带 `commuteReport.error` 或每套房的 `commuteTimes.message`，不会伪造通勤值。`commuteReport` 区分 `configured`、`estimated`、`anchor`、两端地址、可选一端失败时的 warnings 和 `checked`；`commuteText` 只汇总确实返回的分钟数并保留估算说明。
 
 ## 维护提示
 
 - 来源解析器在 `lib/sources.js`；页面改版时先用真实 HTML 更新样例与解析测试。
-- 条件和过滤在 `lib/criteria.js`、`lib/scoring.js`；排序公开字段白名单在 `publicRank`。
+- 条件和过滤在 `lib/criteria.js`、`lib/scoring.js`；排序公开字段白名单在 `publicRank`；免费粗估在 `lib/free-commute.js`，高德核验在 `lib/amap.js`。
 - 会话状态与流水线在 `lib/service.js`，工具 schema 和图片内容块在 `lib/tools.js`，卡片/标签/覆盖摘要在 `lib/render.js`。
 - 运行测试：`node tests/core.test.js`。本地无网络也可跑；真实来源访问是显式集成冒烟时手工执行的。

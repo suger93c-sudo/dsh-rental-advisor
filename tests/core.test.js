@@ -26,6 +26,7 @@ import {
 import { RentalService } from '../lib/service.js';
 import { RENTAL_TOOL_NAMES } from '../lib/tools.js';
 import { lookupCommute } from '../lib/amap.js';
+import { estimateCommute, clearPublicGeocodeCache } from '../lib/free-commute.js';
 import { OPENING_MESSAGE } from '../lib/opening.js';
 import {
   apply,
@@ -536,6 +537,134 @@ test('AMap lookup geocodes both addresses and calculates both commute legs', asy
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test('service uses free commute estimates as marked ordering signals, not hard filters', async () => {
+  const listed = makeListing({ id: 'ke:free-commute', rent: 4500 });
+  const mock = sourceMock({ ke: [listed], fang: [], wellcee: [] });
+  let received = null;
+  const service = new RentalService({
+    searchSourceFn: mock,
+    estimateCommuteFn: async (input) => {
+      received = input;
+      return {
+        byId: new Map([[listed.id, {
+          estimated: true,
+          estimateProvider: 'OpenStreetMap',
+          locationPrecision: 'community',
+          locationName: '望京花园',
+          transitMinutes: 43,
+          transitMinutesMin: 30,
+          transitMinutesMax: 55,
+          drivingMinutes: 25,
+          drivingDistanceMeters: 5400,
+          homeTransitMinutes: 20,
+          homeTransitMinutesMin: 16,
+          homeTransitMinutesMax: 28,
+          homeDrivingMinutes: 12,
+        }]]),
+        report: {
+          configured: false,
+          engine: 'osm-estimate',
+          estimated: true,
+          attribution: '© OpenStreetMap 贡献者；地理编码：Photon（komoot）；路网矩阵：FOSSGIS OSRM',
+          anchor: 'work',
+          requested: 1,
+          checked: 1,
+          failures: [],
+          warnings: [],
+          error: null,
+        },
+      };
+    },
+  });
+  const result = await service.search('session-free-commute', {
+    criteria: {
+      budgetMax: 6000,
+      districts: ['朝阳区'],
+      primaryType: 'commute',
+      commute: { destination: '国贸', mode: 'transit', maxMinutes: 40 },
+    },
+    pagesPerSource: 1,
+  });
+  assert.equal(result.status, 'ok');
+  assert.equal(result.results.length, 1, 'a coarse estimate above maxMinutes must not exclude the listing');
+  assert.equal(received?.candidates.length, 1);
+  assert.equal(result.commuteReport.estimated, true);
+  assert.equal(result.commuteReport.configured, false);
+  const item = result.results[0];
+  assert.equal(item.commuteTimes.estimated, true);
+  assert.equal(item.commuteTimes.transitMinutesMin, 30);
+  assert.equal(item.commuteTimes.transitMinutesMax, 55);
+  assert.equal(item.commute.estimated, true);
+  assert.ok(item.cautions.some((text) => text.includes('不用于 40 分钟上限硬筛选')));
+  assert.match(item.commuteText, /公交 约 30–55 分钟（估算）/);
+  assert.match(item.commuteText, /免费粗估，非实际路线/);
+  assert.ok(item.keyTags[0].includes('估算'));
+  assert.ok(item.keyTags[0].includes('30–55'));
+  assert.ok(result.notices.some((text) => text.includes('只用于排序参考')));
+  assert.equal(JSON.stringify(result).includes('"score"'), false);
+});
+
+test('keyless commute estimator uses Photon + OSRM and marks every value estimated', async () => {
+  clearPublicGeocodeCache();
+  const requested = [];
+  const points = {
+    '望京花园': [116.467, 40.0068],
+    '国贸': [116.4556, 39.907],
+    '测试小区': [116.48, 39.93],
+  };
+  const fakeFetch = async (input) => {
+    const url = new URL(String(input));
+    requested.push(url);
+    if (url.hostname === 'photon.komoot.io') {
+      const q = url.searchParams.get('q');
+      const coords = points[q];
+      return new Response(JSON.stringify(coords ? {
+        features: [{
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: coords },
+          properties: { name: q, city: '北京市', district: '朝阳区', countrycode: 'CN', osm_value: 'residential' },
+        }],
+      } : { features: [] }), { status: 200 });
+    }
+    if (url.hostname === 'routing.openstreetmap.de' && url.pathname.includes('/table/v1/driving/')) {
+      return new Response(JSON.stringify({
+        code: 'Ok',
+        durations: [[600, 1200]],
+        distances: [[5000, 8000]],
+      }), { status: 200 });
+    }
+    throw new Error(`unexpected public map URL ${url}`);
+  };
+  const candidate = { listing: makeListing({ id: 'ke:public-estimate', latitude: null, longitude: null, community: '测试小区' }) };
+  const lookup = await estimateCommute({
+    candidates: [candidate],
+    commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'both' },
+    fetchFn: fakeFetch,
+    respectRateLimits: false,
+  });
+  const info = lookup.byId.get('ke:public-estimate');
+  assert.equal(lookup.report.engine, 'osm-estimate');
+  assert.equal(lookup.report.estimated, true);
+  assert.equal(lookup.report.configured, false);
+  assert.equal(lookup.report.checked, 1);
+  assert.equal(lookup.report.precisionCounts.community, 1);
+  assert.equal(lookup.report.originAddress.includes('望京花园'), true);
+  assert.equal(lookup.report.destinationAddress.includes('国贸'), true);
+  assert.equal(info.estimated, true);
+  assert.equal(info.estimateProvider, 'OpenStreetMap');
+  assert.equal(info.locationPrecision, 'community');
+  assert.equal(info.drivingMinutes, 20);
+  assert.equal(info.homeDrivingMinutes, 10);
+  assert.equal(info.transitMinutesMin, 28);
+  assert.equal(info.transitMinutesMax, 57);
+  assert.equal(info.transitMinutes, 43);
+  assert.equal(info.homeTransitMinutesMin, 21);
+  assert.equal(info.homeTransitMinutesMax, 43);
+  assert.equal(requested.filter((url) => url.hostname === 'photon.komoot.io').length, 3);
+  assert.equal(requested.filter((url) => url.hostname === 'routing.openstreetmap.de').length, 1);
+  assert.ok(requested.every((url) => url.searchParams.get('lang') !== 'zh'));
 });
 
 test('plugin registers four tools, one skill, and one prompt section', async () => {
