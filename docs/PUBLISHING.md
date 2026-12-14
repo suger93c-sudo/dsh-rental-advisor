@@ -40,7 +40,13 @@ description:
   zh: 在北京公开租房来源中搜索房源，按条件筛选排序，最多推荐八套，支持看图核验和对话反馈重搜。
 ```
 
-可选：把 `icon.svg` 导出为 180px 的 PNG 并放到 GitHub 的 `assets/` 下，在条目里添加 `icon`（社区目录只接受 GitHub 托管的位图）。不用 `icon` 字段时会使用仓库所有者头像。
+可选图标已备好：`assets/icon-180.png` 是由插件 `icon.svg` 导出的 180px 位图。把仓库推送到 GitHub 后，可以在条目里添加（社区目录只接受 GitHub 托管的位图）：
+
+```yaml
+icon: https://raw.githubusercontent.com/<owner>/<repo>/main/assets/icon-180.png
+```
+
+不用 `icon` 字段时会使用仓库所有者头像。
 
 ## 4. 上架后复核
 
