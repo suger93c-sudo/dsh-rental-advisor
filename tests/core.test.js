@@ -25,6 +25,8 @@ import {
 } from '../lib/scoring.js';
 import { RentalService } from '../lib/service.js';
 import { RENTAL_TOOL_NAMES } from '../lib/tools.js';
+import { lookupCommute } from '../lib/amap.js';
+import { OPENING_MESSAGE } from '../lib/opening.js';
 import {
   apply,
   inject,
@@ -147,8 +149,15 @@ test('criteria patch merges, clears, and infers primary type', () => {
   assert.equal(c.primaryType, 'shared');
   assert.equal(c.commute.mode, 'transit');
   assert.equal(c.commute.maxMinutes, 45);
+  assert.equal(c.commute.anchor, 'work');
   assert.equal(hasSearchSignal(c), true);
   assert.match(summarizeCriteria(c), /合租单间/);
+
+  const homeOnly = applyCriteriaPatch(emptyCriteria(), { commute: { origin: '望京花园', mode: 'both', maxMinutes: 30 } });
+  assert.equal(homeOnly.commute.anchor, 'home');
+  assert.equal(homeOnly.primaryType, 'commute');
+  assert.match(summarizeCriteria(homeOnly), /现住址：望京花园/);
+  assert.match(summarizeCriteria(homeOnly), /在现住址附近找/);
 
   const cleared = applyCriteriaPatch(c, {
     budgetMax: null,
@@ -217,6 +226,8 @@ test('service reuses the pool, returns exactly the public card fields, and suppo
   const first = await service.search('session-a', {
     criteria: { budgetMax: 6000, districts: ['朝阳区'], primaryType: 'value' },
     pagesPerSource: 1,
+  }, {
+    saveImage: async (input) => ({ attachmentId: 'cover', mediaType: input.mediaType, bytes: input.data.length, width: 100, height: 80 }),
   });
   assert.equal(first.status, 'ok');
   assert.equal(first.dataMode, 'fresh');
@@ -230,6 +241,7 @@ test('service reuses the pool, returns exactly the public card fields, and suppo
   const serialized = JSON.stringify(first.results);
   assert.ok(!serialized.includes('"score"'));
   assert.ok(!serialized.includes('valueNorm'));
+  assert.ok(first.results.every((item) => item.imageAttachment?.attachmentId === 'cover'));
   assert.equal(mock.calls.length, 3);
 
   const second = await service.search('session-a', {});
@@ -306,9 +318,12 @@ test('image inspection gates presentation and a visible finding releases it', as
   });
   assert.equal(recorded.ok, true);
   assert.equal(recorded.recorded.length, 1);
-  const after = await service.search('session-image', {});
+  const after = await service.search('session-image', {}, {
+    saveImage: async (input) => ({ attachmentId: 'cover-image', mediaType: input.mediaType, bytes: input.data.length, width: 100, height: 80 }),
+  });
   assert.equal(after.presentationReady, true);
   assert.equal(after.results.length, 1);
+  assert.equal(after.results[0].imageAttachment.attachmentId, 'cover-image');
 });
 
 test('high-confidence not_visible finding excludes a candidate; suspected finding does not', async () => {
@@ -399,8 +414,128 @@ test('commute uses the AMap result as a hard filter when maxMinutes is set', asy
   assert.equal(result.results.length, 1);
   assert.equal(result.results[0].commuteTimes.transitMinutes, 32);
   assert.equal(result.results[0].commuteTimes.drivingMinutes, 25);
-  assert.ok(result.results[0].keyTags.includes('公交通勤 32 分钟'));
+  assert.ok(result.results[0].keyTags.includes('到公司公交 32 分钟'));
+  assert.equal(result.results[0].commuteText, '到公司：公交 32 分钟（换乘 1 次）');
   assert.ok(received?.candidates?.length === 1);
+});
+
+test('service computes both home and work commute legs and attaches cover photos with text', async () => {
+  const listed = makeListing({ id: 'ke:both', rent: 4500 });
+  const mock = sourceMock({ ke: [listed], fang: [], wellcee: [] });
+  let received = null;
+  const service = new RentalService({
+    config: { amapKey: 'test-key' },
+    searchSourceFn: mock,
+    fetchImageFn: async () => ({ data: new Uint8Array([1, 2, 3, 4]), mediaType: 'image/jpeg', bytes: 4 }),
+    lookupCommuteFn: async (input) => {
+      received = input;
+      return {
+        byId: new Map([[listed.id, {
+          transitMinutes: 32, transitTransfers: 1,
+          drivingMinutes: 25,
+          homeTransitMinutes: 12, homeTransitTransfers: 0,
+          homeDrivingMinutes: 18,
+        }]]),
+        report: {
+          configured: true, anchor: 'work', requested: 1, checked: 1,
+          originAddress: '北京市朝阳区望京花园', destinationAddress: '北京市朝阳区国贸',
+          failures: [], warnings: [], error: null,
+        },
+      };
+    },
+  });
+  const result = await service.search('session-both', {
+    criteria: {
+      budgetMax: 6000,
+      districts: ['朝阳区'],
+      commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'both', maxMinutes: 40 },
+    },
+    pagesPerSource: 1,
+  }, {
+    saveImage: async (input) => ({ attachmentId: 'photo-both', mediaType: input.mediaType, bytes: input.data.length, width: 120, height: 90 }),
+  });
+  assert.equal(result.status, 'ok');
+  assert.equal(received.commute.origin, '望京花园');
+  assert.equal(received.commute.destination, '国贸');
+  assert.equal(received.commute.anchor, 'work');
+  assert.equal(result.results.length, 1);
+  const item = result.results[0];
+  assert.equal(item.commuteTimes.homeTransitMinutes, 12);
+  assert.equal(item.commuteTimes.homeDrivingMinutes, 18);
+  assert.match(item.commuteText, /到公司：公交 32 分钟（换乘 1 次） \/ 驾车 25 分钟/);
+  assert.match(item.commuteText, /到现住址：公交 12 分钟（换乘 0 次） \/ 驾车 18 分钟/);
+  assert.equal(item.keyTags[0], '到公司 公交32 分钟 / 驾车25 分钟');
+  assert.equal(item.imageAttachment.attachmentId, 'photo-both');
+  assert.equal(JSON.stringify(result).includes('"score"'), false);
+});
+
+test('AMap lookup geocodes both addresses and calculates both commute legs', async () => {
+  const originalFetch = globalThis.fetch;
+  const seen = [];
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input));
+    seen.push(url.pathname);
+    if (url.pathname.endsWith('/geocode/geo')) {
+      const address = url.searchParams.get('address');
+      const points = {
+        '望京花园': '116.470000,39.990000',
+        '国贸': '116.460000,39.910000',
+      };
+      const location = points[address] ?? '116.470000,39.990000';
+      return new Response(JSON.stringify({ status: '1', geocodes: [{ location, formatted_address: `北京市 ${address}`, province: '北京市', city: '北京市', district: '朝阳区', level: '兴趣点' }] }), { status: 200 });
+    }
+    if (url.pathname.endsWith('/direction/transit/integrated')) {
+      const toWork = url.searchParams.get('destination') === '116.460000,39.910000';
+      return new Response(JSON.stringify({
+        status: '1',
+        route: { transits: [{
+          duration: String((toWork ? 32 : 12) * 60), distance: '5000', cost: '4', walking_distance: '400',
+          segments: [{ bus: { buslines: [{}] } }, { bus: { buslines: [{}] } }],
+        }] },
+      }), { status: 200 });
+    }
+    if (url.pathname.endsWith('/direction/driving')) {
+      const toWork = url.searchParams.get('destination') === '116.460000,39.910000';
+      return new Response(JSON.stringify({
+        status: '1',
+        route: { paths: [{ duration: String((toWork ? 25 : 18) * 60), distance: toWork ? '5400' : '3100' }] },
+      }), { status: 200 });
+    }
+    throw new Error(`unexpected AMap path ${url.pathname}`);
+  };
+  try {
+    const candidate = { listing: makeListing({ id: 'ke:geo', latitude: null, longitude: null }) };
+    const lookup = await lookupCommute({
+      candidates: [candidate],
+      key: 'test-key',
+      commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'both' },
+    });
+    const info = lookup.byId.get('ke:geo');
+    assert.equal(info.transitMinutes, 32);
+    assert.equal(info.transitTransfers, 1);
+    assert.equal(info.drivingMinutes, 25);
+    assert.equal(info.homeTransitMinutes, 12);
+    assert.equal(info.homeDrivingMinutes, 18);
+    assert.equal(info.homeTransitTransfers, 1);
+    assert.equal(lookup.report.anchor, 'work');
+    assert.equal(lookup.report.checked, 1);
+    assert.equal(lookup.report.originAddress, '北京市 望京花园');
+    assert.equal(lookup.report.destinationAddress, '北京市 国贸');
+    assert.equal(seen.filter((path) => path.endsWith('/geocode/geo')).length, 3);
+    assert.ok(seen.filter((path) => path.endsWith('/direction/transit/integrated')).length === 2);
+    assert.ok(seen.filter((path) => path.endsWith('/direction/driving')).length === 2);
+    assert.equal('_commuteCandidatePoint' in candidate, false);
+
+    const noKey = await lookupCommute({
+      candidates: [candidate],
+      key: null,
+      commute: { origin: '望京花园', anchor: 'home', mode: 'transit' },
+    });
+    assert.equal(noKey.report.configured, false);
+    assert.match(noKey.byId.get('ke:geo').message, /未配置高德/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('plugin registers four tools, one skill, and one prompt section', async () => {
@@ -419,7 +554,8 @@ test('plugin registers four tools, one skill, and one prompt section', async () 
   assert.deepEqual(tools.map((tool) => tool.name).sort(), [...RENTAL_TOOL_NAMES].sort());
   assert.equal(skills.length, 1);
   assert.equal(skills[0].name, RENTAL_SKILL_NAME);
-  assert.match(skills[0].content, /你想找一个什么样的房子/);
+  assert.ok(skills[0].content.replace(/^\s*>\s?/gm, '').includes(OPENING_MESSAGE));
+  assert.ok(sections[0].text.includes(OPENING_MESSAGE));
   assert.equal(sections.length, 1);
   assert.equal(sections[0].name, 'plugin:dsh-rental-advisor');
 
@@ -444,4 +580,18 @@ test('plugin registers four tools, one skill, and one prompt section', async () 
   });
   const imageBlock = blocks.find((block) => block.type === 'image');
   assert.equal(imageBlock.attachment.attachmentId, 'att-x');
+
+  const searchBlocks = searchTool.output.render({}, {
+    ok: true,
+    status: 'ok',
+    presentationReady: true,
+    results: [{
+      listingId: 'ke:1',
+      title: '测试房源',
+      image: 'https://img.example/1.jpg',
+      imageAttachment: { attachmentId: 'cover-x', mediaType: 'image/jpeg', bytes: 3, width: 10, height: 10 },
+    }],
+  });
+  assert.ok(searchBlocks.find((block) => block.type === 'image')?.attachment.attachmentId === 'cover-x');
+  assert.equal(JSON.parse(searchBlocks[0].text).results[0].imageAttachmentId, 'cover-x');
 });

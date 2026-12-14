@@ -1,8 +1,8 @@
 # 公开发布清单
 
-当前状态：插件 v1.0.0 已在当前 DSH profile 安装并启用；另已用临时 `DSH_HOME` 的干净 profile 从 `.tgz` 安装成功，并用 `--dump-config` 确认组合配置包含本插件。
+当前状态：插件 v1.1.0 已在当前 DSH profile 安装并启用；另已用临时 `DSH_HOME` 的干净 profile 从 `.tgz` 安装成功，并用 `--dump-config` 确认组合配置包含本插件。
 
-公开仓库为 <https://github.com/suger93c-sudo/dsh-rental-advisor>，`main` 与 tag `v1.0.0` 已推送。GitHub Release 已创建，附有 `.tgz`、`.zip` 和 `SHA256SUMS.txt`；仓库已添加 `dsh-plugin` 等 topic。社区目录收录 PR 已提交：[awesome-dsh-plugin#23067](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/23067)。PR 目前只有一项新增文件，尚未被收录：仓库创建未满 1 天，且首次贡献者的 PR 工作流需由目录维护者批准后才会运行。
+公开仓库为 <https://github.com/suger93c-sudo/dsh-rental-advisor>，`main`、tag `v1.0.0` 和 `v1.1.0` 已推送。两个 GitHub Release 均附有 `.tgz`、`.zip` 和 `SHA256SUMS.txt`；仓库已添加 `dsh-plugin` 等 topic。社区目录收录 PR 已提交：[awesome-dsh-plugin#23067](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/23067)。PR 目前只有一项新增文件，尚未被收录：仓库创建未满 1 天，且首次贡献者的 PR 工作流需由目录维护者批准后才会运行。
 
 ## 1. 准备 GitHub 仓库
 
@@ -22,17 +22,17 @@ git push -u origin main
 
 ## 2. 发布产物
 
-`release/` 中已有两种包，并已上传到 [GitHub Release v1.0.0](https://github.com/suger93c-sudo/dsh-rental-advisor/releases/tag/v1.0.0)：
+`release/` 中已有两种包，并已上传到 [GitHub Release v1.1.0](https://github.com/suger93c-sudo/dsh-rental-advisor/releases/tag/v1.1.0)（初版仍在 [v1.0.0](https://github.com/suger93c-sudo/dsh-rental-advisor/releases/tag/v1.0.0)）：
 
-- `dsh-rental-advisor-1.0.0.tgz`：npm/pnpm pack 生成的规范发布包，可直接安装。
-- `dsh-rental-advisor-1.0.0.zip`：包含测试与测试样例的完整源码包，适合本地解压后核对与测试。
+- `dsh-rental-advisor-1.1.0.tgz`：npm/pnpm pack 生成的规范发布包，可直接安装。
+- `dsh-rental-advisor-1.1.0.zip`：包含测试与测试样例的完整源码包，适合本地解压后核对与测试。
 
 Release 下载地址：
 
 ```text
-https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.0.0/dsh-rental-advisor-1.0.0.tgz
-https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.0.0/dsh-rental-advisor-1.0.0.zip
-https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.0.0/SHA256SUMS.txt
+https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.1.0/dsh-rental-advisor-1.1.0.tgz
+https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.1.0/dsh-rental-advisor-1.1.0.zip
+https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.1.0/SHA256SUMS.txt
 ```
 
 `package.json` 已加上指向该 GitHub 仓库的 `repository` 字段。没有发布到 npm，也不依赖 npm 发布即可完成 DSH 插件市场收录。
@@ -49,16 +49,17 @@ description:
   en: Searches public Beijing rental listings, ranks up to eight matches, inspects listing photos when needed, and refines results from conversational feedback.
   zh: 在北京公开租房来源中搜索房源，按条件筛选排序，最多推荐八套，支持看图核验和对话反馈重搜。
 icon: https://raw.githubusercontent.com/suger93c-sudo/dsh-rental-advisor/main/assets/icon-180.png
-tarball: https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.0.0/dsh-rental-advisor-1.0.0.tgz
+tarball: https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.1.0/dsh-rental-advisor-1.1.0.tgz
 ```
 
 对应文件路径应为 `data/plugins/suger93c-sudo__dsh-rental-advisor.yml`。
 
-上面这份 YAML 已作为唯一新增文件提交到社区仓库的 PR #23067。条目里的图标是仓库内的 180px 位图（社区目录只接受 GitHub 托管的位图），`tarball` 是固定到 `v1.0.0` tag 的 GitHub Release 下载地址。仓库满 1 天后，目录的定时复检会自动重跑「Submission gate」；无需为了刷新年龄而空提交或重开 PR。最终是否收录由目录维护者审核决定。
+上面这份 YAML（`tarball` 已更新到 v1.1.0）已作为唯一新增文件提交到社区仓库的 PR #23067。条目里的图标是仓库内的 180px 位图（社区目录只接受 GitHub 托管的位图），`tarball` 是固定到 `v1.1.0` tag 的 GitHub Release 下载地址。仓库满 1 天后，目录的定时复检会自动重跑「Submission gate」；无需为了刷新年龄而空提交或重开 PR。最终是否收录由目录维护者审核决定。
 
 ## 4. 上架后复核
 
 - 在 DSH 中确认插件出现在插件市场/目录，安装后四个工具和 `beijing-rental-advisor` skill 正常加载。
-- 用新的 DSH 会话确认首问只有一句：“你想找一个什么样的房子？”。
+- 用新的 DSH 会话确认首问包含三行：问围绕公司通勤还是现住址附近、问具体要求、邀请提供现住址和公司地址。
+- 确认结果文本/图片就绪时，卡片带真实封面图，并显示已核验的通勤时间；未配置高德 Key 时写明“未核验”。
 - 目录站和插件的站点构建由社区自动完成；不要手改目录仓库自动生成的 README。
 - 若目录条目里使用 `tarball`，它必须是 GitHub Release 托管的 HTTPS `.tgz` 地址；使用版本化文件名时应指向固定 tag。

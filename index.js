@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { RentalService } from './lib/service.js';
 import { registerTools } from './lib/tools.js';
+import { OPENING_MESSAGE } from './lib/opening.js';
 
 export const name = 'dsh-rental-advisor';
 export const inject = ['tools', 'skills', 'systemPrompt', 'attachments'];
@@ -13,8 +14,11 @@ const PACKAGE_DIR = dirname(fileURLToPath(import.meta.url));
 
 const RENTAL_PROMPT_SECTION = [
   '北京租房助手已启用。当用户想在北京租房、找房、比较或换一批候选，或想调整预算、区域、通勤、户型/合租、居住品质、短租等找房条件时，加载 `beijing-rental-advisor` skill，并按它和 `rental_*` 工具的说明工作。',
-  '用户第一次提出找房需求或要求重新开始时，只先问一句“你想找一个什么样的房子？”，然后等用户回答；不要在那之前抓取或推荐，也不要一次抛出多个问题。',
-  '用户说话中途调整条件或反馈时，按 skill 增量调用 `rental_search`，先告诉用户你调整了什么，再展示新结果。不要向用户展示内部评分或排名指数，不绕过登录和验证码，不声称所有平台都已覆盖。',
+  '用户第一次提出找房需求或要求重新开始时，先原样发下面这段开场白（保留三行），然后等用户回答；不要在那之前抓取或推荐：',
+  '---',
+  OPENING_MESSAGE,
+  '---',
+  '用户回答之后，每次最多只追问一个最关键的缺失项。用户中途调整条件或反馈时，按 skill 增量调用 `rental_search`，先告诉用户你调整了什么，再展示新结果。结果已就绪时直接展示随结果附带的真实房源图片并保留通勤时间与 keyTags，不要向用户展示内部评分或排名指数，不绕过登录和验证码，不声称所有平台都已覆盖。',
 ].join('\n');
 
 function readSkillContent() {

@@ -23,21 +23,27 @@
 3. **评估**：`evaluateCandidate` 只按可核对的条件做硬过滤（预算、区、租赁方式、数量区间、必须/不想要项、看图硬结论、高德超时）；未知值会带 caution 而非静默排除。
 4. **排序**：`rankCandidates` 在内部按主要/次要类型、廉价相对值指标、偏好项和 caution 数计算 score。`publicRank` 是公开字段白名单，明确不返回 score、value index、中位数等内部数字。
 5. **展示前看图**：如果存在 `imageNeeds` 且无法由文字确认，结果 `presentationReady=false`，返回 `inspectionQueue`。助手必须先调用 `rental_inspect_images` 把照片带入对话，再用 `rental_record_image_finding` 记录证据，最后重新 `rental_search`。没有照片、下载失败或看不出来时不能猜测“有/没有”。
-6. **展示**：每轮最多 8 张卡；`previouslyShown` 基于已推荐集合；`newBatch:true` 只从没推荐过的房源中补足。`coverageSummary` 和 warnings 与结果一起提供，避免“静默不全”。
-7. **反馈**：用户改变条件/偏好时，助手先告诉用户调整了什么，再带着增量 criteria 重新搜索；`rental_reset` 清空当前会话状态并回到首次反问。
+6. **展示**：每轮最多 8 张卡；`presentationReady=true` 时服务会下载并保存各候选的真实封面图，`rental_search` 的工具渲染把它们作为图片块随结果带入，并在文本中给出 `imageAttachmentId`、`image`、`commuteText`。下载/保存失败的结果带 `imageError`，不伪造图片。`previouslyShown` 基于已推荐集合；`newBatch:true` 只从没推荐过的房源中补足。`coverageSummary` 和 warnings 与结果一起提供，避免“静默不全”。
+7. **反馈**：用户改变条件/偏好时，助手先告诉用户调整了什么，再带着增量 criteria 重新搜索；`rental_reset` 清空当前会话状态并返回新版三行开场白。
 
 ## 首次使用与提示
 
-插件注册一个 `beijing-rental-advisor` skill、一段系统提示和四个工具。首次找房时 assistant 只能先问“你想找一个什么样的房子？”，不先抓取，也不一口气问多个问题。用户说完第一段需求后，assistant 从自然语言中提取真正明确的硬条件，其余作为偏好或未知，不应替用户编造预算、区或通勤时限。
+插件注册一个 `beijing-rental-advisor` skill、一段系统提示和四个工具。首次找房时 assistant 先发这段开场白并等待回答，不先抓取：
+
+> 你想围绕公司的通勤距离选房子，还是在当前房子附近找？  
+> 有没有什么具体要求，比如合租、预算、硬件设施等？  
+> 如果方便，也发我一下你的现住址（或当前位置）和公司地址，我来算通勤时间。
+
+用户回答后，assistant 从自然语言中提取真正明确的硬条件，其余作为偏好或未知，不应替用户编造预算、区或通勤时限；之后每次最多追问一个最关键的缺失项。开场白收集方向、需求与地址是用户允许的第一次信息收集，不等同于允许多轮问卷。
 
 ## 工具
 
 | 工具 | 用途 | 关键点 |
 | --- | --- | --- |
-| `rental_search` | 评估/排序/返回候选 | `criteria` 增量；`refresh` 默认 false；`newBatch` 换一批；`pagesPerSource` 1–5；输出含 `status`、`presentationReady`、`results`、`inspectionQueue`、`coverageSummary` 等 |
+| `rental_search` | 评估/排序/返回候选 | `criteria` 增量；`refresh` 默认 false；`newBatch` 换一批；`pagesPerSource` 1–5；输出含 `status`、`presentationReady`、`results`、`inspectionQueue`、`coverageSummary`、`commuteReport`；就绪结果会带真实封面图片块、`commuteText` 与 `commuteTimes` |
 | `rental_inspect_images` | 把某套房源的 1–6 张图带入对话 | `listingId` 来自候选卡/候选池；可用 `startIndex`、`limit` 翻页；图像以 `image` 内容块返回，另有 `nextStartIndex`、`hasMore` |
 | `rental_record_image_finding` | 记录对图片面的观察 | `visible` / `not_visible` / `suspected` / `unknown`；`not_visible` 只有 `confidence=high` 且证据充分时才在下次搜索硬排除；`suspected` 或 `low` 保留并提示未确认 |
-| `rental_reset` | 清空当前会话的找房状态 | 返回后只问一句“你想找一个什么样的房子？” |
+| `rental_reset` | 清空当前会话的找房状态 | 返回 `openingQuestion`（新版三行开场白）；assistant 原样发给用户并等回答 |
 
 ### 条件字段速览
 
@@ -48,7 +54,7 @@
 - `mustHave`、`mustNotHave`、`preferred`：中文条件短语；“客厅/独立卫浴”出现在 `mustHave` 时会自动加入 `imageNeeds`。
 - `imageNeeds`：`living_room` / `private_bathroom`。
 - `primaryType`、`secondaryType`：`commute`、`value`、`quality`、`shared`、`shortTerm`。
-- `commute`：`{ destination, mode: transit|driving|both, maxMinutes }`。`maxMinutes` 只有高德路线查询成功时才执行硬过滤；配置高德 Key 后每轮只对预排名靠前的一小批候选查询，其余明确标为未核验。
+- `commute`：`{ origin, destination, anchor: work|home, mode: transit|driving|both, maxMinutes }`。`origin` 是现住址或当前位置，`destination` 是公司/学校；`anchor` 决定按哪一端的通勤距离排序以及 `maxMinutes` 上限约束哪一端（只有 `origin` 时默认 `home`，否则 `work`）。两个地址都提供时分别核验到公司、到现住址的公交/驾车路线。`maxMinutes` 只有对应的高德路线查询成功时才执行硬过滤；配置高德 Key 后每轮只对预排名靠前的一小批候选（默认最多 24 套）查询，其余明确标为未核验。插件不会从浏览器取定位；只使用用户文字提供的地址。
 
 ### 结果状态
 
@@ -66,12 +72,12 @@
 
 - 平台账号、密码、cookie 从不索取、不保存；没有登录流程。
 - 只在宿主进程内存保存 `Map<sessionId, state>`；按会话隔离。重载插件/重启进程会丢失；没有跨会话用户画像或长期偏好。
-- 发送给来源站的只有普通列表/详情/图片 GET 请求；发送给高德的只有候选经纬度（若有）和用户给的目的地文本。
+- 发送给来源站的只有普通列表/详情/图片 GET 请求；发送给高德的只有用户给的现住址/公司地址文本，以及候选已有的经纬度或由区/商圈/小区拼出的地址查询。
 - 日志不写用户条件到持久文件。异常只返回简短错误文本。
 
 ## 配置
 
-宿主进程变量 `AMAP_WEB_SERVICE_KEY` / `AMAP_WEB_KEY`，或插件配置 `amapKey` / `amap_key`。Key 缺失、超配额、地址解析失败或路线请求失败时，结果会带 `commuteReport.error` 或每套房的 `commuteTimes.message`，不会伪造通勤值。
+宿主进程变量 `AMAP_WEB_SERVICE_KEY` / `AMAP_WEB_KEY`，或插件配置 `amapKey` / `amap_key`。Key 缺失、超配额、地址解析失败或路线请求失败时，结果会带 `commuteReport.error` 或每套房的 `commuteTimes.message`，不会伪造通勤值。`commuteReport` 区分 `anchor`、两端地址、可选一端失败时的 warnings 和 `checked`；`commuteText` 只汇总确实返回的分钟数。
 
 ## 维护提示
 
