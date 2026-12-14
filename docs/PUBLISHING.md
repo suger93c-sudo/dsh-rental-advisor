@@ -8,7 +8,7 @@
 
 1. 已在拟发布的 GitHub 账号下创建公开仓库并 push 本目录（`.gitignore` 已排除 `.memsearch/` 和 `release/`）。
 2. 仓库已声明 `dsh.bundle`（本包已在 `package.json` 声明），并添加 `dsh-plugin` topic。
-3. 社区目录要求仓库创建满 1 天；这是一个等待条件，不能靠补提交加速。仓库创建时间为 2026-12-14 13:37:31 UTC，最早可在 2026-12-15 13:37:31 UTC（北京时间 21:37:31）之后提交收录。
+3. 社区目录要求仓库创建满 1 天；这是一个按仓库创建时间计算的等待条件，不能靠补提交加速。仓库创建时间为 2026-12-14 13:37:31 UTC，最早在北京时间 2026-12-15 21:37:31 之后满足这一收录条件。提前提交的 PR 仍需等待目录的定时复检。
 
 以下命令已实际执行成功（仅作为复现记录）：
 
@@ -54,7 +54,7 @@ tarball: https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v
 
 对应文件路径应为 `data/plugins/suger93c-sudo__dsh-rental-advisor.yml`。
 
-上面这份 YAML（`tarball` 已更新到 v1.2.0）已作为唯一新增文件提交到社区仓库的 PR #23067。条目里的图标是仓库内的 180px 位图（社区目录只接受 GitHub 托管的位图），`tarball` 是固定到 `v1.2.0` tag 的 GitHub Release 下载地址。仓库已满 1 天，目录的定时复检会重新评估「Submission gate」；最终是否收录由目录维护者审核决定。
+上面这份 YAML（`tarball` 已更新到 v1.2.0）已作为唯一新增文件提交到社区仓库的 PR #23067。条目里的图标是仓库内的 180px 位图（社区目录只接受 GitHub 托管的位图），`tarball` 是固定到 `v1.2.0` tag 的 GitHub Release 下载地址。提交时仓库尚未满 1 天，PR 的首次贡献者工作流检查为 `action_required`，目前尚未被收录；后续由目录的定时复检和维护者审核决定。
 
 ## 4. 上架后复核
 
