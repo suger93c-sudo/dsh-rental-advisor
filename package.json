@@ -30,6 +30,14 @@
     "beijing"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/suger93c-sudo/dsh-rental-advisor.git"
+  },
+  "homepage": "https://github.com/suger93c-sudo/dsh-rental-advisor#readme",
+  "bugs": {
+    "url": "https://github.com/suger93c-sudo/dsh-rental-advisor/issues"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

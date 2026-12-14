@@ -30,7 +30,7 @@
 
 ## 安装
 
-通过 DSH 的插件管理安装本目录（本地开发包/文件夹），然后在插件详情中启用。包内没有构建步骤和额外 npm 依赖；需要 DeepSeek Harness `^0.3.0-rc.1`。
+公开仓库：<https://github.com/suger93c-sudo/dsh-rental-advisor>。克隆仓库后，通过 DSH 的插件管理安装本目录（本地开发包/文件夹），然后在插件详情中启用。也可以使用 Releases 中的 `.tgz` 包安装。包内没有构建步骤和额外 npm 依赖；需要 DeepSeek Harness `^0.3.0-rc.1`。
 
 启用后，对话中可以直接说想在北京找房；首次只应收到一句反问。你也可以显式调用：
 
