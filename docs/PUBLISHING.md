@@ -1,16 +1,16 @@
 # 公开发布清单
 
-当前状态：插件 v1.0.0 已在当前 DSH profile 安装并启用；另已用临时 `DSH_HOME` 的干净 profile 从 `.tgz` 安装成功，并用 `--dump-config` 确认组合配置包含本插件。本地发布包已生成。公开发布到社区插件目录还需要一个公开 GitHub 仓库及对应账号权限。
+当前状态：插件 v1.0.0 已在当前 DSH profile 安装并启用；另已用临时 `DSH_HOME` 的干净 profile 从 `.tgz` 安装成功，并用 `--dump-config` 确认组合配置包含本插件。
 
-目标公开仓库已确定：<https://github.com/suger93c-sudo/dsh-rental-advisor>。本地 `origin` 已指向该仓库，等待拥有推送权限的账号完成首次 `git push -u origin main`。
+公开仓库为 <https://github.com/suger93c-sudo/dsh-rental-advisor>，`main` 与 tag `v1.0.0` 已推送。GitHub Release 已创建，附有 `.tgz`、`.zip` 和 `SHA256SUMS.txt`；仓库已添加 `dsh-plugin` 等 topic。尚未完成的是社区目录收录：仓库创建未满 1 天，当前还不能通过提交门槛。
 
 ## 1. 准备 GitHub 仓库
 
-1. 在拟发布的 GitHub 账号下创建仓库并 push 本目录（`.gitignore` 已排除 `.memsearch/` 和 `release/`）。
-2. 仓库需要声明 `dsh.bundle`（本包已在 `package.json` 声明），并添加 `dsh-plugin` topic。
-3. 社区目录要求仓库创建满 1 天；这是一个等待条件，不能靠补提交加速。
+1. 已在拟发布的 GitHub 账号下创建公开仓库并 push 本目录（`.gitignore` 已排除 `.memsearch/` 和 `release/`）。
+2. 仓库已声明 `dsh.bundle`（本包已在 `package.json` 声明），并添加 `dsh-plugin` topic。
+3. 社区目录要求仓库创建满 1 天；这是一个等待条件，不能靠补提交加速。仓库创建时间为 2026-12-14 13:37:31 UTC，最早可在 2026-12-15 13:37:31 UTC（北京时间 21:37:31）之后提交收录。
 
-本地可先执行：
+以下命令已实际执行成功（仅作为复现记录）：
 
 ```powershell
 git init -b main
@@ -22,12 +22,20 @@ git push -u origin main
 
 ## 2. 发布产物
 
-`release/` 中已有两种包：
+`release/` 中已有两种包，并已上传到 [GitHub Release v1.0.0](https://github.com/suger93c-sudo/dsh-rental-advisor/releases/tag/v1.0.0)：
 
-- `dsh-rental-advisor-1.0.0.tgz`：npm/pnpm pack 生成的规范发布包，可附加到 GitHub Release（tag 建议 `v1.0.0`）。
+- `dsh-rental-advisor-1.0.0.tgz`：npm/pnpm pack 生成的规范发布包，可直接安装。
 - `dsh-rental-advisor-1.0.0.zip`：包含测试与测试样例的完整源码包，适合本地解压后核对与测试。
 
-如之后公开发到 npm，需要在 `package.json` 加上指向该 GitHub 仓库的 `repository` 字段，再在已登录的发布环境执行 `npm publish`。当前没有发布账号，尚未执行。
+Release 下载地址：
+
+```text
+https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.0.0/dsh-rental-advisor-1.0.0.tgz
+https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.0.0/dsh-rental-advisor-1.0.0.zip
+https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.0.0/SHA256SUMS.txt
+```
+
+`package.json` 已加上指向该 GitHub 仓库的 `repository` 字段。没有发布到 npm，也不依赖 npm 发布即可完成 DSH 插件市场收录。
 
 ## 3. 提交社区目录
 
@@ -40,19 +48,13 @@ category: tools
 description:
   en: Searches public Beijing rental listings, ranks up to eight matches, inspects listing photos when needed, and refines results from conversational feedback.
   zh: 在北京公开租房来源中搜索房源，按条件筛选排序，最多推荐八套，支持看图核验和对话反馈重搜。
+icon: https://raw.githubusercontent.com/suger93c-sudo/dsh-rental-advisor/main/assets/icon-180.png
+tarball: https://github.com/suger93c-sudo/dsh-rental-advisor/releases/download/v1.0.0/dsh-rental-advisor-1.0.0.tgz
 ```
 
 对应文件路径应为 `data/plugins/suger93c-sudo__dsh-rental-advisor.yml`。
 
-仓库创建时间为 2026-12-14 13:37:31 UTC；社区要求仓库创建满 1 天，因此最早可在 2026-12-15 13:37:31 UTC（北京时间 21:37:31）之后提交收录。
-
-可选图标已备好：`assets/icon-180.png` 是由插件 `icon.svg` 导出的 180px 位图。把仓库推送到 GitHub 后，可以在条目里添加（社区目录只接受 GitHub 托管的位图）：
-
-```yaml
-icon: https://raw.githubusercontent.com/suger93c-sudo/dsh-rental-advisor/main/assets/icon-180.png
-```
-
-不用 `icon` 字段时会使用仓库所有者头像。
+待仓库创建满 1 天后，将上面这份 YAML 作为唯一新增文件提交到社区仓库。`release/awesome-dsh-plugin/` 中已有同一份文件的待提交副本。条目里的图标是仓库内的 180px 位图（社区目录只接受 GitHub 托管的位图），`tarball` 是固定到 `v1.0.0` tag 的 GitHub Release 下载地址。
 
 ## 4. 上架后复核
 
