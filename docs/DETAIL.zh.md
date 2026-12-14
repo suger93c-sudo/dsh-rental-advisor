@@ -1,0 +1,81 @@
+# 北京租房助手 · 详情
+
+## 定位
+
+这是一个运行在 DeepSeek Harness 宿主内的对话找房插件。目标不是做“全平台房源数据库”，而是在不登录第三方平台账号、不绕验证码的前提下，尽量从公开可读的来源取得真实候选，帮用户做有依据的初筛，再靠对话反馈逐步收敛。
+
+## V1 来源与边界
+
+| 来源 | V1 使用方式 | 已知限制 |
+| --- | --- | --- |
+| 贝壳找房（北京） | 公开租房列表页 | 详情页会触发验证码，因此只读取列表卡上的信息；字段缺失时如实提示 |
+| 房天下（北京） | 公开租房列表页 + 可公开访问的详情页 | 依赖页面结构；来源更新时可能需要维护解析器 |
+| Wellcee（北京） | 公开列表 API + 公开详情页 | 以英文/中文个人发布为主；字段完整度因帖而异 |
+
+未纳入 V1 的来源：58 同城/安居客/赶集（反复出现验证码或反爬跳转）、我爱我家（租房列表跳登录）、相寓（页面不返回可读房源列表）、巴乐兔（PC 端暂停服务）、自如（脚本壳/未有可证实公开列表入口）、小红书/闲鱼（列表依赖客户端脚本与登录，开放平台接口不是通用消费级搜索）、豆瓣小组（小组列表可读但主题详情返回 403，且存在非房源讨论）。这些结论是 2026-12-14 的本机匿名访问测试，不等于对来源未来行为的保证，也不构成法律意见。
+
+“公开可读”只说明匿名请求能返回内容，不确认平台的服务条款允许自动访问；部署/分发前应自行核对各来源最新 robots 与条款。插件已内置低请求量默认值、明确失败提示，不提供绕过登录、验证码、删除/修改数据的工具。
+
+## 数据流
+
+1. **条件**：`criteria` 存在当前会话状态里；助手根据用户的话增量调用 `rental_search({criteria:{...}})`，省略字段保留旧值，`null` / `[]` 清除。
+2. **抓取**：`RentalService._fetchAll` 并行请求三个来源适配器，各自返回归一化房源、页数、成功/失败和页内总数。结果缓存在会话候选池中。
+3. **评估**：`evaluateCandidate` 只按可核对的条件做硬过滤（预算、区、租赁方式、数量区间、必须/不想要项、看图硬结论、高德超时）；未知值会带 caution 而非静默排除。
+4. **排序**：`rankCandidates` 在内部按主要/次要类型、廉价相对值指标、偏好项和 caution 数计算 score。`publicRank` 是公开字段白名单，明确不返回 score、value index、中位数等内部数字。
+5. **展示前看图**：如果存在 `imageNeeds` 且无法由文字确认，结果 `presentationReady=false`，返回 `inspectionQueue`。助手必须先调用 `rental_inspect_images` 把照片带入对话，再用 `rental_record_image_finding` 记录证据，最后重新 `rental_search`。没有照片、下载失败或看不出来时不能猜测“有/没有”。
+6. **展示**：每轮最多 8 张卡；`previouslyShown` 基于已推荐集合；`newBatch:true` 只从没推荐过的房源中补足。`coverageSummary` 和 warnings 与结果一起提供，避免“静默不全”。
+7. **反馈**：用户改变条件/偏好时，助手先告诉用户调整了什么，再带着增量 criteria 重新搜索；`rental_reset` 清空当前会话状态并回到首次反问。
+
+## 首次使用与提示
+
+插件注册一个 `beijing-rental-advisor` skill、一段系统提示和四个工具。首次找房时 assistant 只能先问“你想找一个什么样的房子？”，不先抓取，也不一口气问多个问题。用户说完第一段需求后，assistant 从自然语言中提取真正明确的硬条件，其余作为偏好或未知，不应替用户编造预算、区或通勤时限。
+
+## 工具
+
+| 工具 | 用途 | 关键点 |
+| --- | --- | --- |
+| `rental_search` | 评估/排序/返回候选 | `criteria` 增量；`refresh` 默认 false；`newBatch` 换一批；`pagesPerSource` 1–5；输出含 `status`、`presentationReady`、`results`、`inspectionQueue`、`coverageSummary` 等 |
+| `rental_inspect_images` | 把某套房源的 1–6 张图带入对话 | `listingId` 来自候选卡/候选池；可用 `startIndex`、`limit` 翻页；图像以 `image` 内容块返回，另有 `nextStartIndex`、`hasMore` |
+| `rental_record_image_finding` | 记录对图片面的观察 | `visible` / `not_visible` / `suspected` / `unknown`；`not_visible` 只有 `confidence=high` 且证据充分时才在下次搜索硬排除；`suspected` 或 `low` 保留并提示未确认 |
+| `rental_reset` | 清空当前会话的找房状态 | 返回后只问一句“你想找一个什么样的房子？” |
+
+### 条件字段速览
+
+- `budgetMin` / `budgetMax`（元/月）；也可用 `budget` 别名传单个上限或 `"2000-3000"`。
+- `rentType`：`整租` / `合租`。
+- `districts`、`businessAreas`：北京区名、商圈或位置关键词。
+- `bedroomsMin/Max`、`bathroomsMin/Max`、`areaMin/Max`。
+- `mustHave`、`mustNotHave`、`preferred`：中文条件短语；“客厅/独立卫浴”出现在 `mustHave` 时会自动加入 `imageNeeds`。
+- `imageNeeds`：`living_room` / `private_bathroom`。
+- `primaryType`、`secondaryType`：`commute`、`value`、`quality`、`shared`、`shortTerm`。
+- `commute`：`{ destination, mode: transit|driving|both, maxMinutes }`。`maxMinutes` 只有高德路线查询成功时才执行硬过滤；配置高德 Key 后每轮只对预排名靠前的一小批候选查询，其余明确标为未核验。
+
+### 结果状态
+
+- `ok`：有可展示或待看图筛选的候选。
+- `no_matches`：候选池存在但本轮条件下没有通过筛选的。
+- `no_new`：没有未推荐过的候选可补。
+- `sources_failed`：全部来源失败。
+- `needs_criteria`：没有可执行的找房条件。
+
+## 内部相对值（用户不可见）
+
+内部 `value` 只在同一来源、同租赁方式、同卧室数、同区的样本量至少为 3 时才比较；优先用每平方米月租，不足时退回月租本身，并限制其对排序的相对影响。样本不足时该维度使用中性值，不生成“性价比指数”。该数字仅用于排序，不写入公开结果、不向用户解释成客观评分。
+
+## 隐私与持久化
+
+- 平台账号、密码、cookie 从不索取、不保存；没有登录流程。
+- 只在宿主进程内存保存 `Map<sessionId, state>`；按会话隔离。重载插件/重启进程会丢失；没有跨会话用户画像或长期偏好。
+- 发送给来源站的只有普通列表/详情/图片 GET 请求；发送给高德的只有候选经纬度（若有）和用户给的目的地文本。
+- 日志不写用户条件到持久文件。异常只返回简短错误文本。
+
+## 配置
+
+宿主进程变量 `AMAP_WEB_SERVICE_KEY` / `AMAP_WEB_KEY`，或插件配置 `amapKey` / `amap_key`。Key 缺失、超配额、地址解析失败或路线请求失败时，结果会带 `commuteReport.error` 或每套房的 `commuteTimes.message`，不会伪造通勤值。
+
+## 维护提示
+
+- 来源解析器在 `lib/sources.js`；页面改版时先用真实 HTML 更新样例与解析测试。
+- 条件和过滤在 `lib/criteria.js`、`lib/scoring.js`；排序公开字段白名单在 `publicRank`。
+- 会话状态与流水线在 `lib/service.js`，工具 schema 和图片内容块在 `lib/tools.js`，卡片/标签/覆盖摘要在 `lib/render.js`。
+- 运行测试：`node tests/core.test.js`。本地无网络也可跑；真实来源访问是显式集成冒烟时手工执行的。

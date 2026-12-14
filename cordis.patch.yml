@@ -1,0 +1,6 @@
+# dsh-rental-advisor: inserts the rental advisor plugin into a DSH profile.
+# `name` must equal the npm package name so the loader resolves the linked package.
+- insert:
+    - id: rental-advisor
+      name: dsh-rental-advisor
+      config: {}

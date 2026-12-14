@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Beijing rental advisor",
+    "description": "Searches public Beijing rental listings, ranks them for your priorities, checks selected details from photos, and refines results from conversational feedback. It does not sign in to listing platforms or bypass captchas; verify details on the source page.",
+    "detail": "docs/DETAIL.md"
+  }
+}

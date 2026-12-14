@@ -1,0 +1,6 @@
+# Local conversation memory and temporary build outputs
+.memsearch/
+node_modules/
+release/
+*.tgz
+*.log

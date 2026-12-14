@@ -1,0 +1,40 @@
+{
+  "name": "dsh-rental-advisor",
+  "version": "1.0.0",
+  "description": "A Beijing rental advisor for DeepSeek Harness: searches public listings, compares them with transparent caveats, inspects listing images, and learns from conversational feedback.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "skills",
+    "locale/*.json",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node tests/core.test.js"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "rental",
+    "beijing"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  }
+}

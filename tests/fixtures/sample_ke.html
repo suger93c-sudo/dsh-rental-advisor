@@ -1,0 +1,3272 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta http-equiv="Content-language" content="zh-CN" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="applicable-device" content="pc">
+  <meta http-equiv="Cache-Control" content="no-transform " />
+
+  <!-- seo关键字相关信息 -->
+  <meta name="description" content="贝壳北京租房网,提供真实的北京租房信息、出租房源信息、租房价格,包括北京整租、合租、公寓出租等信息,以及北京房屋出租个人信息、经纪人信息、品牌公寓信息等.找租房房源,就来北京贝壳租房!">
+  <meta name="keywords" content="北京租房信息,北京出租房网,北京房屋出租价格">
+  <title>北京租房信息_北京出租房源|房屋出租价格【北京贝壳租房】</title>
+
+  
+
+  <!--地址信息-->
+  <meta name="location" content="province=北京;city=北京">
+
+  <!-- 网站ico图标 -->
+    <link href="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/favicon.ico?_v=20261124152610015" type="image/x-icon" rel="icon">
+
+    <meta name=""mobile-agent content="format=[wml|xhtml|html5];url=https://m.ke.com/chuzu/bj/zufang/" />
+  <link rel="alternate" media="only screen and (max-width:640px)" href="https://m.ke.com/chuzu/bj/zufang/">
+  
+    <!-- 是否需要加载common.css -->
+  <link rel="stylesheet" href="https://s1.ljcdn.com/matrix_pc/dist/pc/src/common/css/common.css?_v=20261124152610015">
+  
+  <!-- 载入灯塔 -->
+  <!-- 接入灯塔 -->
+<script src='//file.ljcdn.com/fee/index.js' crossorigin="anonymous"></script>
+<script>
+  // 获取cookie信息
+  function getCookie(name){
+    var cookies=document.cookie.split('; ');
+    for(var i=0;i<cookies.length;i++){
+      var crumb=cookies[i].split('=');
+      if(name===crumb[0]){
+        return crumb[1]
+      }
+    }
+    return ''
+  }
+  // 灯塔加载完成后的回调函数
+  ;;(function DT(){
+    var uuid=getCookie('lianjia_uuid')
+    var envMap = {
+      dev: 'testing',
+      test: 'testing',
+      preview: 'preview',
+      prod: 'production',
+    };
+    window.dt && dt.set({
+      pid: 'rent_fe_pc', // [必填]项目id, 由灯塔项目组统一分配
+      uuid: uuid,
+      env: envMap['prod'],
+      ucid: uuid, // [可选]用户ucid, 用于发生异常时追踪用户信息, 一般在cookie中可以取到, 没有可传空字符串
+      is_test: Boolean(''), // 是否为测试数据, 默认为false(测试模式下打点数据仅供浏览, 不会展示在系统中)
+      record: {
+        time_on_page: true, // 是否监控用户在线时长数据, 默认为true
+        performance: true, // 是否监控页面载入性能, 默认为true
+        js_error: true, //  是否监控页面报错信息, 默认为true
+        // 配置需要监控的页面报错类别, 仅在js_error为true时生效, 默认均为true(可以将配置改为false, 以屏蔽不需要上报的错误类别)
+        js_error_report_config: {
+          ERROR_RUNTIME: true, // js运行时报错
+          ERROR_SCRIPT: true, // js资源加载失败
+          ERROR_STYLE: true, // css资源加载失败
+          ERROR_IMAGE: false, // 图片资源加载失败
+          ERROR_AUDIO: true, // 音频资源加载失败
+          ERROR_VIDEO: true, // 视频资源加载失败
+          ERROR_CONSOLE: false, // vue运行时报错
+          ERROR_TRY_CATCH: true,
+          checkErrorNeedReport: function(desc, stack){
+            // 外网内容不上报
+            if (!/\/\/(s1\.ljcdn\.com\/)/.test(desc) && !/\/\/(s1\.ljcdn\.com\/)/.test(stack)) {
+              return false;
+            }
+
+            // 是否上报错误，默认为上报
+            var needReport = true
+
+            // 报错是否是从IMSDK中报出的
+            var isThrowFromIM = (desc.indexOf('web-im-sdk') > -1)
+
+            // desc 命中以下关键字的其中一个，即过滤掉，不上报错误，注： 从从IMSDK中报出的（第一类）
+            var filterStr = ['未登录', '/msg/sync ajax fail', '登录令牌缺失', 'Session服务出错', 'Uncaught ReferenceError', '行为异常','keRiskControl']
+
+            // desc 命中以下关键字的其中一个，即可过滤掉，不上报信息，注： 并不是从从IMSDK中报出的（第二类）
+            var filterStr2 = ['MyAppGetHTMLElementsAtPoint', 'vivoNewsDetailPage', 'Script error']
+
+            //是否在desc中命中了关键字符串
+            var hitKeyStr = false // 第一类
+            var hitKeyStr2 = false // 第二类
+
+            var i = 0, len = filterStr.length;
+            for(; i < len; i++){
+              if(desc.indexOf(filterStr[i]) > -1){
+                hitKeyStr = true
+                break
+              }
+            }
+
+            var j = 0, len2 = filterStr2.length;
+            for(; j < len2; j++){
+              if(desc.indexOf(filterStr2[j]) > -1){
+                hitKeyStr2 = true
+                break
+              }
+            }
+
+            // 错误是从IM中抛出，并且错误信息包含登录等内容时,或者命中第二类关键词，过滤掉，不上报
+            if((isThrowFromIM && hitKeyStr) || hitKeyStr2){
+              needReport = false
+            }
+
+            return needReport
+          }
+        }
+      },
+      version: '1.0.0',
+      getPageType: function (location) {
+        return location.host + location.pathname
+      }
+    })
+  })()
+</script>
+
+    <!-- 载入后台返回的css文件 -->
+  <link rel="stylesheet" href="https://s1.ljcdn.com/matrix_pc/dist/pc/src/page/list/index.css?_v=20261124152610015">
+  
+  
+  <!-- 预置全局变量 -->
+  <script>
+    var g_conf = {}
+  </script>
+</head>
+
+<body>
+
+  <!-- 载入低版本浏览器样式 -->
+  <style>
+  .browser__low{height:100%;overflow:hidden}.browser__low--wrapper,.browser__low--inner{display:none}.browser__low .browser__low--wrapper{position:absolute;left:0;right:0;top:0;bottom:0;z-index:199999;background:#000;opacity:.5;filter:alpha(opacity=50);display:block}.browser__low .browser__low--inner{background:#fff;position:absolute;left:50%;top:50%;z-index:19999999;width:360px;height:100px;margin-top:-90px;margin-left:-200px;padding:40px 20px;display:block}.browser__low .browser__low--inner p{font-size:20px;padding-bottom:40px}.browser__low .browser__low--inner a{display:inline-block;color:#fff;background:#2ab78e;padding:10px 6px}
+
+</style>
+<div class="browser__low--wrapper"></div>
+<div class="browser__low--inner">
+  <p>您的浏览器版本过低，请升级：</p>
+  <a href="https://www.baidu.com/s?wd=chrome" target="_blank">谷歌 Chrome浏览器</a>
+</div>
+<script>
+;;(function() {
+  if(!([].forEach)) {
+    document.body.className += ' browser__low'
+  }
+})()
+</script>
+
+
+  <div class="wrapper">
+     <link href='//s1.ljcdn.com/feroot/pc/asset/lianjiaIM/css/lianjiaim.css?v=15212312340214' property='stylesheet' rel="stylesheet">
+
+<div>
+  <!-- 顶部总站导航 -->
+  <div class="header ">
+  <ul class="header__wrapper w1150 clear typeUserInfo" id="top">
+                      <li class="header__item fl" >
+          <a href="//bj.ke.com" target="_blank">首页</a>
+        </li>
+                        <li class="header__item fl" >
+          <a href="//bj.ke.com/ershoufang/" target="_blank">二手房</a>
+        </li>
+                        <li class="header__item fl" >
+          <a href="//bj.fang.ke.com/loupan/" target="_blank">新房</a>
+        </li>
+                        <li class="header__item fl cur" >
+          <a href="/zufang/" target="_blank">租房</a>
+        </li>
+                        <li class="header__item fl" >
+          <a href="//home.ke.com/" target="_blank">装修</a>
+        </li>
+                        <li class="header__item fl" >
+          <a href="//shangye.ke.com/bj/" target="_blank">商业办公</a>
+        </li>
+                        <li class="header__item fl" >
+          <a href="//bj.ke.com/xiaoqu/" target="_blank">小区</a>
+        </li>
+                        <li class="header__item fl publish-house" data-event_id="20383">
+          <a href="//bj.ke.com/yezhu/maifang/" target="_blank">发布房源</a>
+        </li>
+                        <li class="header__item fl download">
+          <a href="javascript:;" target="_blank">下载APP</a>
+          <div class="download__box">
+            <img src="https://ajax.api.ke.com/qr/getDownloadQr?location=right&amp;ljweb_channel_key=zufang_search" alt="下载贝壳APP">
+          </div>
+        </li>
+                                  <li class="header__item fl">
+            <a href="https://open.ke.com/home?source=4" target="_blank">贝壳开放平台</a>
+          </li>
+                          <li class="header__aside fr pointer typeShowUser" data-el="login" data-event_id="10794" data-event_action="target=login">
+      <span data-el="login_box">
+        <span data-el="btn_login" data-id="dialog_tel" class="btn-login">登录</span>/<span class="btn-resgiter" data-el="register" data-id="dialog_reg">注册</span>
+      </span>
+    </li>
+    <li class="top__aside fr hide" data-el="user_box">
+      <a href="" data-el="userName">18****87</a>
+      <a data-el="logout_btn">退出</a>
+      <div class="menu-pop">
+        <i class="allow"></i>
+        <ul class="menu-list ">
+          <li class="menu-item"><a href="/zufang/users/index?cur_type=attention" target="_blank">我的关注</a></li>
+          <li class="menu-item"><a href="/zufang/users/index?cur_type=contact" target="_blank">最近联系</a></li>
+          <li class="menu-item"><a href="/zufang/users/index?cur_type=scan" target="_blank">浏览记录</a></li>
+        </ul>
+      </div>
+    </li>
+
+  </ul>
+
+</div>
+
+  <div class="search__area">
+    <!-- 租房导航 -->
+  <div class="beike__nav">
+  <a class="beike__nav--logo" href="/zufang/"></a>
+
+  
+  <ul class="beike__nav--tab">
+    <li>
+      <a
+        class="cur"
+        href="/zufang/"
+        data-event_id="25754"
+        exposure-event_id="25753"
+        exposure-event_action="click_name=首页"
+        data-event_action="click_name=首页"
+        data-event_position="click_name"
+        exposure-event_position="click_name">首页</a>
+    </li>
+
+    <li>
+      <a
+      class=""
+      href="/zufang/rt200600000001/"
+      data-event_id="25754"
+      exposure-event_id="25753"
+      exposure-event_action="click_name=整租"
+      data-event_action="click_name=整租"
+      data-event_position="click_name"
+      exposure-event_position="click_name">整租</a>
+    </li>
+
+    <li>
+      <a
+      class=""
+      href="/zufang/rt200600000002/"
+      data-event_id="25754"
+      exposure-event_id="25753"
+      exposure-event_action="click_name=合租"
+      data-event_action="click_name=合租"
+      data-event_position="click_name"
+      exposure-event_position="click_name">合租</a></li>
+
+    <li>
+      <a
+      href="/zufang/proprietor/offer?city_id=110000&city_name=北京&position=rent_pc_toptbar_rent"
+      data-event_id="25754"
+      exposure-event_id="25753"
+      exposure-event_action="click_name=发布房源"
+      data-event_action="click_name=发布房源"
+      data-event_position="click_name"
+      exposure-event_position="click_name">发布房源</a></li>
+
+    <!-- <li><a href="" data-event_id="25754" data-event_action="click_name=入驻公寓">公寓入驻</a></li> -->
+
+            <li class="beike__nav--code">
+      下载APP
+      <div class="nav-list beike__nav--qrcode">
+
+                  <img width="94" height="94" src="https://ajax.api.ke.com/qr/getDownloadQr?location=right&amp;ljweb_channel_key=zufang_search" alt="下载贝壳APP">
+        
+      </div>
+    </li>
+          <li class="beike__nav--gr">
+        违法群租举报
+        <div class="nav-list">
+          <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/gr-img.jpg?_v=20261124152610015" alt="违法群租举报" class="gr-img">
+        </div>
+      </li>
+        
+  </ul>
+</div>
+  <!-- 搜索房源sug -->
+  <div class="search w1150" id="search">
+  <!-- <a class="search__logo" href="/"></a> -->
+  <div class="search__wrap">
+    <input class="search__input fl" type="text" data-el="input" placeholder="请输入区域、商圈或小区名开始找房" autocomplete="off" value="" data-value="">
+    <span class="search__button fl" data-el="button" data-event_id="10800" data-event_send="no"></span>
+  </div>
+
+</div>  </div>
+
+  <!-- 列表页面包屑 -->
+  <div class="bread__nav w1150 ">
+  <p class="bread__nav__wrapper oneline">
+                  <a href="https://bj.zu.ke.com/">北京贝壳网</a>&nbsp;&gt;&nbsp;
+                      <h1>
+        <a href="https://bj.zu.ke.com/zufang/">北京租房</a>
+      </h1>
+            </p>
+</div>
+
+  <!-- 筛选项 -->
+  <div class="filter">
+  <div class="filter__wrapper w1150" id="filter">
+    <ul class="filter__item--noaside">
+      <li class="filter__item--level1 down strong" data-tab="1" data-el="area" data-antitarget="station"><a href="/zufang/" onclick="return false;">按区域</a></li>
+          <li class="filter__item--level1 " data-tab="1" data-el="station" data-antitarget="area"><a href="/zufang/" onclick="return false;">按地铁线</a></li>
+        </ul>
+
+          <ul data-target="area" class="">
+              <li data-id="0" data-type="district" class="filter__item--level2 filter__item--aside strong">
+          <a href="/zufang/"  rel="nofollow">不限</a>
+        </li>
+              <li data-id="23008614" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/dongchengqu3/"  >东城区</a>
+        </li>
+              <li data-id="23008626" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/xichengqu3/"  >西城区</a>
+        </li>
+              <li data-id="23008613" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/chaoyangqu5/"  >朝阳区</a>
+        </li>
+              <li data-id="23008618" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/haidianqu/"  >海淀区</a>
+        </li>
+              <li data-id="23008617" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/fengtaiqu/"  >丰台区</a>
+        </li>
+              <li data-id="23008623" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/shijingshanqu/"  >石景山区</a>
+        </li>
+              <li data-id="23008625" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/tongzhouqu1/"  >通州区</a>
+        </li>
+              <li data-id="23008611" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/changpingqu/"  >昌平区</a>
+        </li>
+              <li data-id="23008615" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/daxingqu/"  >大兴区</a>
+        </li>
+              <li data-id="23008629" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/beijingjingjijishukaifaqu/"  >北京经济技术开发区</a>
+        </li>
+              <li data-id="23008624" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/shunyiqu/"  >顺义区</a>
+        </li>
+              <li data-id="23008616" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/fangshanqu/"  >房山区</a>
+        </li>
+              <li data-id="23008620" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/mentougouqu/"  >门头沟区</a>
+        </li>
+              <li data-id="23008622" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/pingguqu/"  >平谷区</a>
+        </li>
+              <li data-id="23008619" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/huairouqu/"  >怀柔区</a>
+        </li>
+              <li data-id="23008621" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/miyunqu/"  >密云区</a>
+        </li>
+              <li data-id="23008628" data-type="district" class="filter__item--level2  ">
+          <a href="/zufang/yanqingqu/"  >延庆区</a>
+        </li>
+            </ul>
+    
+          <ul class="hide" data-target="station">
+              <li data-id="0" data-type="line" class="filter__item--level2 filter__item--aside strong">
+          <a href="/ditiezufang/" rel="nofollow">不限</a>
+        </li>
+              <li data-id="647" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li647/" >1号线八通线</a>
+        </li>
+              <li data-id="648" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li648/" >2号线</a>
+        </li>
+              <li data-id="1120070982298546" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120070982298546/" >3号线</a>
+        </li>
+              <li data-id="656" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li656/" >4号线大兴线</a>
+        </li>
+              <li data-id="649" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li649/" >5号线</a>
+        </li>
+              <li data-id="46107350" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li46107350/" >6号线</a>
+        </li>
+              <li data-id="46537785" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li46537785/" >7号线</a>
+        </li>
+              <li data-id="659" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li659/" >8号线</a>
+        </li>
+              <li data-id="43145267" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li43145267/" >9号线</a>
+        </li>
+              <li data-id="651" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li651/" >10号线</a>
+        </li>
+              <li data-id="1120064644633695" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120064644633695/" >11号线</a>
+        </li>
+              <li data-id="1120064271331067" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120064271331067/" >12号线</a>
+        </li>
+              <li data-id="652" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li652/" >13号线</a>
+        </li>
+              <li data-id="46461179" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li46461179/" >14号线</a>
+        </li>
+              <li data-id="43143633" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li43143633/" >15号线</a>
+        </li>
+              <li data-id="1116796246117001" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1116796246117001/" >16号线</a>
+        </li>
+              <li data-id="1120089512217699" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120089512217699/" >17号线</a>
+        </li>
+              <li data-id="1120101171105305" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120101171105305/" >18号线</a>
+        </li>
+              <li data-id="1120063723930336" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120063723930336/" >19号线</a>
+        </li>
+              <li data-id="11000002613368" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li11000002613368/" >大兴机场线</a>
+        </li>
+              <li data-id="43144993" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li43144993/" >昌平线</a>
+        </li>
+              <li data-id="43144847" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li43144847/" >亦庄线</a>
+        </li>
+              <li data-id="43145111" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li43145111/" >房山线</a>
+        </li>
+              <li data-id="654" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li654/" >首都机场线</a>
+        </li>
+              <li data-id="1120028159353771" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120028159353771/" >s1线</a>
+        </li>
+              <li data-id="1120027908698063" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120027908698063/" >燕房线</a>
+        </li>
+              <li data-id="1120028158304639" data-type="line" class="filter__item--level2  ">
+          <a href="/ditiezufang/li1120028158304639/" >西郊线</a>
+        </li>
+            </ul>
+    
+    
+          <ul data-target="station">
+              </ul>
+    
+          <ul class="filter__ul" data-el="rentType">
+          <li class="filter__item--level4 filter__item--aside"><a href="javascript:;">方式</a></li>
+                  <li data-id="0" class="filter__item--level4 strong">
+            <a href="/zufang/" rel="nofollow" >不限</a>
+          </li>
+                  <li data-id="200600000001" class="filter__item--level4 ">
+            <a href="/zufang/rt200600000001/"  >整租</a>
+          </li>
+                  <li data-id="200600000002" class="filter__item--level4 ">
+            <a href="/zufang/rt200600000002/"  >合租</a>
+          </li>
+              </ul>
+    
+    
+          <ul class="filter__ul" data-el="filterPrice">
+          <li class="filter__item--level5 filter__item--aside"><a href="javascript:;">租金</a></li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/rp1/">≤2000元</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/rp2/">2000-3000元</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/rp3/">3000-4000元</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/rp4/">4000-5000元</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/rp5/">5000-6000元</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/rp6/">6000-8000元</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/rp7/">8000-20000元</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/rp8/">≥20000元</a>
+          </li>
+                  <li class="filter__item--input" data-url="/zufang/brp{min}erp{max}/"><input type="text" data-el="input_start" value="">-<input data-el="input_end" type="text" value="">元<span class="filter__button" data-el="button"></span></li>
+      </ul>
+    
+          <ul class="filter__ul">
+          <li class="filter__item--level5 filter__item--aside"><a href="javascript:;">户型</a></li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/l0/">一居</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/l1/">两居</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/l2/">三居</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/l3/">四居+</a>
+          </li>
+              </ul>
+    
+    
+          <ul class="filter__ul ">
+          <li class="filter__item--level5 filter__item--aside"><a href="javascript:;">朝向</a></li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/f100500000001/">东</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/f100500000005/">西</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/f100500000003/">南</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/f100500000007/">北</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/f100500000009/">南北</a>
+          </li>
+              </ul>
+    
+          <ul class="filter__ul hide">
+          <li class="filter__item--level5 filter__item--aside"><a href="javascript:;">品牌</a></li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/ab200306004772/">贝壳省心租</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/ab200301001000/">链家</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a href="/zufang/ab200302002000/">自如</a>
+          </li>
+                    </ul>
+    
+          <ul class="filter__ul hide">
+          <li class="filter__item--level5 filter__item--aside"><a href="javascript:;">特色</a></li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/su1/">近地铁</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/de1/">精装修</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/ct1/">集中供暖</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/rpw1/">押一付一</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/in1/">新上</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/ht1/">认证公寓</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/hk1/">随时看房</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/vr1/">VR房源</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/orec1/">业主自荐</a>
+          </li>
+              </ul>
+          <!--租期-->
+            <ul class="filter__ul hide">
+            <li class="filter__item--level5 filter__item--aside"><a href="javascript:;">租期</a></li>
+                            <li class="filter__item--level5 check ">
+                    <a rel="nofollow" href="/zufang/rmp1/">月租</a>
+                </li>
+                            <li class="filter__item--level5 check ">
+                    <a rel="nofollow" href="/zufang/rmp2/">年租</a>
+                </li>
+                            <li class="filter__item--level5 check ">
+                    <a rel="nofollow" href="/zufang/rmp3/">一个月起租</a>
+                </li>
+                            <li class="filter__item--level5 check ">
+                    <a rel="nofollow" href="/zufang/rmp4/">1-3个月</a>
+                </li>
+                            <li class="filter__item--level5 check ">
+                    <a rel="nofollow" href="/zufang/rmp5/">4-6个月</a>
+                </li>
+                    </ul>
+    
+          <ul class="filter__ul hide">
+          <li class="filter__item--level5 filter__item--aside"><a href="javascript:;">楼层</a></li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/lc200500000003/">低楼层</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/lc200500000002/">中楼层</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/lc200500000001/">高楼层</a>
+          </li>
+              </ul>
+    
+          <ul class="filter__ul hide">
+          <li class="filter__item--level5 filter__item--aside"><a href="javascript:;">电梯</a></li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/ie0/">无电梯</a>
+          </li>
+                  <li class="filter__item--level5 check ">
+            <a rel="nofollow" href="/zufang/ie1/">有电梯</a>
+          </li>
+              </ul>
+    
+    
+      </div>
+  <div class="filter__item--more" data-el="filterMore">收起<i class="more-icon"></i></div>
+</div>
+
+  <!-- 房源列表相关信息 -->
+  <div class="content w1150" id="content">
+    <div class="content__article">
+
+      <!-- 搜索结果信息 -->
+      <p class="content__title">
+      已为您找到 <span class="content__title--hl">93856</span> 套 <a href="https://bj.zu.ke.com/zufang/" target="_blank" style="text-decoration:none;color:black">北京租房</a>
+    <!-- GR 需求不展示此功能 -->
+      <span class="content__title--aside"><a href="/zufang/" id="clearUrl">清空条件</a></span>
+  
+</p>
+
+      <!-- 搜索结果排序模块 -->
+      <ul class="content__filter" id="contentList">
+            <li data-event_id="10800" data-event_action="search_condition=/zufang/" class='content__filter--selected'>
+        <a href="/zufang/" 
+           data-event_id="10797" 
+           data-event_action="target=综合排序"
+           data-event_position="target">综合排序</a>
+      </li>
+                <li data-event_id="10800" data-event_action="search_condition=/zufang/rco11/" >
+        <a href="/zufang/rco11/" 
+           data-event_id="10797" 
+           data-event_action="target=最新上架"
+           data-event_position="target">最新上架</a>
+      </li>
+                                                              <li data-event_id="10800" 
+          data-event_action="search_condition=/zufang/rco21/" 
+          class=' '>
+
+                  <a href="/zufang/rco21/" 
+             data-event_id="10797" 
+             data-event_action="target=价格"
+             data-event_position="target"
+             >价格</a>
+              </li>
+                                                              <li data-event_id="10800" 
+          data-event_action="search_condition=/zufang/rco31/" 
+          class=' '>
+
+                  <a href="/zufang/rco31/" 
+             data-event_id="10797" 
+             data-event_action="target=面积"
+             data-event_position="target"
+             >面积</a>
+              </li>
+        </ul>
+
+      <!-- 小区吊顶模块 -->
+      
+      
+        <!-- 有结果时，房源列表 -->
+        <div class="content__list">
+
+          <!--直通车 品牌或门店-->
+                    <!-- 直升机 广告房源与list去重 && 广告房源插入list第1、3、4位(房源数不足3个时广告可按顺序排列) -->
+          
+          <!-- 房源列表模块 -->
+          <div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2221164292156162048"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="0"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973504"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="0"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=0&housedel_id=BJ2221164292156162048"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2221164292156162048&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2221164292156162048.html"
+      title="整租·清岚花园汉民区 3室1厅 南/北">
+        <img
+          alt="整租·清岚花园汉民区 3室1厅 南/北_清岚花园汉民区租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_GMfVxcfhE.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2221164292156162048.html">
+          整租·清岚花园汉民区 3室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/shunyiqu/">顺义区</a>-<a href="/zufang/houshayu1/" target="_blank">后沙峪</a>-<a title="清岚花园汉民区" href="/zufang/c1120040405766536/" target="_blank">清岚花园汉民区</a>
+        <i>/</i>
+        103.00㎡
+        <i>/</i>南 北        <i>/</i>
+          3室1厅1卫        <span class="hide">
+          <i>/</i>
+          低楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                      </p>
+            <span class="content__list--item-price"><em>4200</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ1981744759219159040"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="1"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973505"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="1"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=1&housedel_id=BJ1981744759219159040"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ1981744759219159040&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ1981744759219159040.html"
+      title="整租·龙泽苑东区 1室0厅 南">
+        <img
+          alt="整租·龙泽苑东区 1室0厅 南_龙泽苑东区租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_DZX2F8E6J.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ1981744759219159040.html">
+          整租·龙泽苑东区 1室0厅 南        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/changpingqu/">昌平区</a>-<a href="/zufang/huilongguan2/" target="_blank">回龙观</a>-<a title="龙泽苑东区" href="/zufang/c1111027378234/" target="_blank">龙泽苑东区</a>
+        <i>/</i>
+        42.07㎡
+        <i>/</i>南        <i>/</i>
+          1室0厅1卫        <span class="hide">
+          <i>/</i>
+          高楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--is_subway_house">近地铁</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>2700</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2207374147409936384"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="2"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973506"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="2"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=2&housedel_id=BJ2207374147409936384"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2207374147409936384&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2207374147409936384.html"
+      title="整租·绿城西府海棠 3室1厅 南/北">
+        <img
+          alt="整租·绿城西府海棠 3室1厅 南/北_绿城西府海棠租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_5q0FEuI6y.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2207374147409936384.html">
+          整租·绿城西府海棠 3室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/shijingshanqu/">石景山区</a>-<a href="/zufang/shijingshanqita1/" target="_blank">石景山其它</a>-<a title="绿城西府海棠" href="/zufang/c1120035391183802/" target="_blank">绿城西府海棠</a>
+        <i>/</i>
+        89.00㎡
+        <i>/</i>南 北        <i>/</i>
+          3室1厅1卫        <span class="hide">
+          <i>/</i>
+          高楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">5天前维护</span>
+              </p>
+            <span class="content__list--item-price"><em>4700</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2242848532555890688"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="3"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973507"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="3"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=3&housedel_id=BJ2242848532555890688"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2242848532555890688&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2242848532555890688.html"
+      title="整租·车站东街15号院 2室1厅 南/北">
+        <img
+          alt="整租·车站东街15号院 2室1厅 南/北_车站东街15号院租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_FSprihyd7.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2242848532555890688.html">
+          整租·车站东街15号院 2室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/xichengqu3/">西城区</a>-<a href="/zufang/guanganmen/" target="_blank">广安门</a>-<a title="车站东街15号院" href="/zufang/c1111027376697/" target="_blank">车站东街15号院</a>
+        <i>/</i>
+        53.81㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--owner_reco">业主自荐</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>4700</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ2242970366290952192"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="4"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973508"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="4"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=4&housedel_id=BJ2242970366290952192"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2242970366290952192&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2242970366290952192.html"
+      title="整租·冬晴园 2室1厅 南/北">
+        <img
+          alt="整租·冬晴园 2室1厅 南/北_冬晴园租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc0_9bKG7HIFS.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2242970366290952192.html">
+          整租·冬晴园 2室1厅 南/北        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/haidianqu/">海淀区</a>-<a href="/zufang/xibeiwang/" target="_blank">西北旺</a>-<a title="冬晴园" href="/zufang/c1120030740866634/" target="_blank">冬晴园</a>
+        <i>/</i>
+        81.90㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          高楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--rent_period_month">月租</i>
+            <i class="content__item__tag--is_subway_house">近地铁</i>
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            <i class="content__item__tag--first_rent">首次出租</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>4700</em> 元/月</span>
+    </div>
+
+</div>
+<div class="content__list--item"
+    data-el="listItem"
+    data-house_code="1021468"
+    data-brand_code="200306019135"
+    data-ad_code="142328281596576864"
+    data-c_type="1"
+    data-position="5"
+    data-total="93856"
+    data-fb_expo_id="rs1184962509421973509"
+    data-t="default"
+    data-strategy_id=""
+    data-click_position="5"
+    data-ad_type="290"
+    data-bid_version="v142328336668312672"
+    data-distribution_type="203500000002"
+    >
+  <a class="link" target="_blank" data-id="1021468" href="/apartment/96063.html">
+    <!-- 左边图片 -->
+    <a
+      class="content__list--item--aside" target="_blank"      href="/apartment/96063.html"
+      title="独栋·乐乎公寓 芷岸公寓酒店·北京会议中心店 来广营 望京 龙湖总部 服务式公寓 1室1厅">
+        <img
+        alt="独栋·乐乎公寓 芷岸公寓酒店·北京会议中心店 来广营 望京 龙湖总部 服务式公寓 1室1厅_德辰国际租房"
+        src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+        data-src="https://ke-image.ljcdn.com/wanjia/f7b519627a0ab4bb5cc96c195f53f171-1791897565309/faf4206adec34276ea2b0c2f5d3236b0.jpg.250x182.jpg"
+        class="lazyload">
+        <!-- 是否展示vr图片 -->
+                <!-- 广告标签 -->
+            </a>
+    <!-- 右边内容 -->
+    <div class="content__list--item--main">
+      <!-- title -->
+      <p class="content__list--item--title twoline">
+        <a target="_blank" href="/apartment/96063.html">
+          独栋·乐乎公寓 芷岸公寓酒店·北京会议中心店 来广营 望京 龙湖总部 服务式公寓 1室1厅        </a>
+      </p>
+      <!-- house info -->
+      <p class="content__list--item--des">
+                  <span class="room__left">仅剩1间</span>
+          <i>/</i>
+                43.00㎡
+        <i>/</i>1间在租        <i>/</i>
+        1室1厅1卫      </p>
+      <!-- tags -->
+      <p class="content__list--item--bottom oneline">
+                  <i class="content__item__tag--is_new">新上</i>
+                  <i class="content__item__tag--authorization_apartment">独栋公寓</i>
+                  <i class="content__item__tag--rent_period_month">月租</i>
+                  <i class="content__item__tag--is_subway_house">近地铁</i>
+                  <i class="content__item__tag--decoration">精装</i>
+                  <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+              </p>
+      <!-- brand -->
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            乐乎公寓          </span>
+                          <span class="content__list--item--time">今天维护</span>
+              </p>
+      <!-- gr -->
+            <!-- price -->
+      <span class="content__list--item-price"><em>6600</em> 元/月</span>
+    </div>
+  </a>
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2199484760655396864"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="6"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973510"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="6"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=6&housedel_id=BJ2199484760655396864"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2199484760655396864&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2199484760655396864.html"
+      title="整租·飞腾家园 2室1厅 南/北">
+        <img
+          alt="整租·飞腾家园 2室1厅 南/北_飞腾家园租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_txB6hyrpW.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2199484760655396864.html">
+          整租·飞腾家园 2室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/fengtaiqu/">丰台区</a>-<a href="/zufang/xingong/" target="_blank">新宫</a>-<a title="飞腾家园" href="/zufang/c1111027374355/" target="_blank">飞腾家园</a>
+        <i>/</i>
+        113.00㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                      </p>
+            <span class="content__list--item-price"><em>4200</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2183815991438344192"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="7"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973511"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="7"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=7&housedel_id=BJ2183815991438344192"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2183815991438344192&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2183815991438344192.html"
+      title="整租·富力湾 5室3厅 复式 南">
+        <img
+          alt="整租·富力湾 5室3厅 复式 南_富力湾租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/dd886318-4e98-4592-9b93-ffc7bba9bf35_1000.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2183815991438344192.html">
+          整租·富力湾 5室3厅 复式 南        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/shunyiqu/">顺义区</a>-<a href="/zufang/mapo/" target="_blank">马坡</a>-<a title="富力湾" href="/zufang/c1111027374293/" target="_blank">富力湾</a>
+        <i>/</i>
+        418.19㎡
+        <i>/</i>南        <i>/</i>
+          5室3厅4卫        <span class="hide">
+          <i>/</i>
+          低楼层                        （3层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--decoration">精装</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">2天前维护</span>
+              </p>
+            <span class="content__list--item-price"><em>25000</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ2243389413549670400"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="8"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973512"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="8"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=8&housedel_id=BJ2243389413549670400"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2243389413549670400&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2243389413549670400.html"
+      title="整租·随园 3室2厅 南/北">
+        <img
+          alt="整租·随园 3室2厅 南/北_随园租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc0_UZ8wdnoAO.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2243389413549670400.html">
+          整租·随园 3室2厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/changpingqu/">昌平区</a>-<a href="/zufang/dongguan/" target="_blank">东关</a>-<a title="随园" href="/zufang/c1111046250718/" target="_blank">随园</a>
+        <i>/</i>
+        135.48㎡
+        <i>/</i>南 北        <i>/</i>
+          3室2厅2卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （8层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--two_bathroom">双卫生间</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            <i class="content__item__tag--first_rent">首次出租</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>3200</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2158437401133842432"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="9"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973513"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="9"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=9&housedel_id=BJ2158437401133842432"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2158437401133842432&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2158437401133842432.html"
+      title="整租·阳光城君山墅 4室2厅 南/北">
+        <img
+          alt="整租·阳光城君山墅 4室2厅 南/北_阳光城君山墅租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_pMTOoyB8D.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2158437401133842432.html">
+          整租·阳光城君山墅 4室2厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/miyunqu/">密云区</a>-<a href="/zufang/xiwengzhuangzhen/" target="_blank">溪翁庄镇</a>-<a title="阳光城君山墅" href="/zufang/c117127386304891/" target="_blank">阳光城君山墅</a>
+        <i>/</i>
+        331.98㎡
+        <i>/</i>南 北        <i>/</i>
+          4室2厅4卫        <span class="hide">
+          <i>/</i>
+          低楼层                        （2层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--gov_certification">官方核验</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                      </p>
+            <span class="content__list--item-price"><em>6000</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2222219216570810368"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="10"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973514"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="10"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=10&housedel_id=BJ2222219216570810368"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2222219216570810368&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2222219216570810368.html"
+      title="整租·石园东苑 2室1厅 南/北">
+        <img
+          alt="整租·石园东苑 2室1厅 南/北_石园东苑租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_gY4qbfVWv.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2222219216570810368.html">
+          整租·石园东苑 2室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/shunyiqu/">顺义区</a>-<a href="/zufang/shunyicheng/" target="_blank">顺义城</a>-<a title="石园东苑" href="/zufang/c1111027379636/" target="_blank">石园东苑</a>
+        <i>/</i>
+        114.54㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          低楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                      </p>
+            <span class="content__list--item-price"><em>3300</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ1951187400264777728"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="11"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973515"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="11"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=11&housedel_id=BJ1951187400264777728"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ1951187400264777728&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ1951187400264777728.html"
+      title="整租·康盛园 1室1厅 南">
+        <img
+          alt="整租·康盛园 1室1厅 南_康盛园租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/lease-image/house/fba710b0-56db-479f-a916-28e977013e5d.jpg.250x182.jpg"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ1951187400264777728.html">
+          整租·康盛园 1室1厅 南        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/daxingqu/">大兴区</a>-<a href="/zufang/gaomidian/" target="_blank">高米店</a>-<a title="康盛园" href="/zufang/c1111027377660/" target="_blank">康盛园</a>
+        <i>/</i>
+        64.51㎡
+        <i>/</i>南        <i>/</i>
+          1室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （11层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>2800</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2232459700291502080"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="12"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973516"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="12"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=12&housedel_id=BJ2232459700291502080"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2232459700291502080&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2232459700291502080.html"
+      title="整租·远洋一方林语苑 2室1厅 东南">
+        <img
+          alt="整租·远洋一方林语苑 2室1厅 东南_远洋一方林语苑租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_woxaXbnJt.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2232459700291502080.html">
+          整租·远洋一方林语苑 2室1厅 东南        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/chaoyangqu5/">朝阳区</a>-<a href="/zufang/shuangqiao/" target="_blank">双桥</a>-<a title="远洋一方林语苑" href="/zufang/c1111027382236/" target="_blank">远洋一方林语苑</a>
+        <i>/</i>
+        89.00㎡
+        <i>/</i>东南        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （11层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">5天前维护</span>
+              </p>
+            <span class="content__list--item-price"><em>4800</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2241518453200519168"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="13"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973517"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="13"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=13&housedel_id=BJ2241518453200519168"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2241518453200519168&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2241518453200519168.html"
+      title="整租·金第润苑 2室1厅 南">
+        <img
+          alt="整租·金第润苑 2室1厅 南_金第润苑租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_MBfgM7ykj.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2241518453200519168.html">
+          整租·金第润苑 2室1厅 南        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/fengtaiqu/">丰台区</a>-<a href="/zufang/chengshousi1/" target="_blank">成寿寺</a>-<a title="金第润苑" href="/zufang/c1111047763221/" target="_blank">金第润苑</a>
+        <i>/</i>
+        60.00㎡
+        <i>/</i>南        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （18层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>4700</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ2241901119091507200"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="14"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973518"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="14"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=14&housedel_id=BJ2241901119091507200"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2241901119091507200&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2241901119091507200.html"
+      title="整租·京贸国际城 2室1厅 南/北">
+        <img
+          alt="整租·京贸国际城 2室1厅 南/北_京贸国际城租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc0_H0zxynsIx.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2241901119091507200.html">
+          整租·京贸国际城 2室1厅 南/北        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/tongzhouqu1/">通州区</a>-<a href="/zufang/wuyihuayuan/" target="_blank">武夷花园</a>-<a title="京贸国际城" href="/zufang/c1111027377283/" target="_blank">京贸国际城</a>
+        <i>/</i>
+        107.66㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （35层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            <i class="content__item__tag--first_rent">首次出租</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>4900</em> 元/月</span>
+    </div>
+
+</div>
+<div class="content__list--item"
+    data-el="listItem"
+    data-house_code="939985"
+    data-brand_code="200306017126"
+    data-ad_code="132545725191832488"
+    data-c_type="1"
+    data-position="15"
+    data-total="93856"
+    data-fb_expo_id="rs1184962509421973519"
+    data-t="default"
+    data-strategy_id=""
+    data-click_position="15"
+    data-ad_type="280"
+    data-bid_version="v140141069014025912"
+    data-distribution_type="203500000002"
+    >
+  <a class="link" target="_blank" data-id="939985" href="/apartment/107971.html">
+    <!-- 左边图片 -->
+    <a
+      class="content__list--item--aside" target="_blank"      href="/apartment/107971.html"
+      title="独栋·方隅服务公寓 北六环店 短租看过来！保租房金秋特惠/直达西二旗/民用水电免费网络/免费健身房 1室1厅">
+        <img
+        alt="独栋·方隅服务公寓 北六环店 短租看过来！保租房金秋特惠/直达西二旗/民用水电免费网络/免费健身房 1室1厅_南百路百善段108号院(一区)租房"
+        src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+        data-src="https://ke-image.ljcdn.com/wanjia/4b8355399d331f5cbbe2ac4deb9db9a6-1779702687168/5865254abfbe769c7110e376fa79be5e.jpg.250x182.jpg"
+        class="lazyload">
+        <!-- 是否展示vr图片 -->
+                  <i class="vr-logo"></i>
+                <!-- 广告标签 -->
+            </a>
+    <!-- 右边内容 -->
+    <div class="content__list--item--main">
+      <!-- title -->
+      <p class="content__list--item--title twoline">
+        <a target="_blank" href="/apartment/107971.html">
+          独栋·方隅服务公寓 北六环店 短租看过来！保租房金秋特惠/直达西二旗/民用水电免费网络/免费健身房 1室1厅        </a>
+      </p>
+      <!-- house info -->
+      <p class="content__list--item--des">
+                  <span class="room__left">仅剩1间</span>
+          <i>/</i>
+                40.00㎡
+        <i>/</i>1间在租        <i>/</i>
+        1室1厅1卫      </p>
+      <!-- tags -->
+      <p class="content__list--item--bottom oneline">
+                  <i class="content__item__tag--authorization_apartment">独栋公寓</i>
+                  <i class="content__item__tag--decoration">精装</i>
+                  <i class="content__item__tag--open_kitchen">开放厨房</i>
+                  <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+              </p>
+      <!-- brand -->
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            方隅服务公寓          </span>
+                          <span class="content__list--item--time">今天维护</span>
+              </p>
+      <!-- gr -->
+            <!-- price -->
+      <span class="content__list--item-price"><em>3200</em> 元/月</span>
+    </div>
+  </a>
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2233857743200976896"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="16"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973520"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="16"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=16&housedel_id=BJ2233857743200976896"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2233857743200976896&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2233857743200976896.html"
+      title="整租·丰卉家园 2室1厅 南/北">
+        <img
+          alt="整租·丰卉家园 2室1厅 南/北_丰卉家园租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_dokV0r93s.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2233857743200976896.html">
+          整租·丰卉家园 2室1厅 南/北        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/fengtaiqu/">丰台区</a>-<a href="/zufang/wulidian/" target="_blank">五里店</a>-<a title="丰卉家园" href="/zufang/c1111027374235/" target="_blank">丰卉家园</a>
+        <i>/</i>
+        97.02㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （7层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">5天前维护</span>
+              </p>
+            <span class="content__list--item-price"><em>4400</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2241803632116760576"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="17"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973521"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="17"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=17&housedel_id=BJ2241803632116760576"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2241803632116760576&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2241803632116760576.html"
+      title="整租·北洼东里 3室1厅 东/南">
+        <img
+          alt="整租·北洼东里 3室1厅 东/南_北洼东里租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_mhG3tqWFp.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2241803632116760576.html">
+          整租·北洼东里 3室1厅 东/南        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/haidianqu/">海淀区</a>-<a href="/zufang/zizhuqiao/" target="_blank">紫竹桥</a>-<a title="北洼东里" href="/zufang/c1111027376131/" target="_blank">北洼东里</a>
+        <i>/</i>
+        94.34㎡
+        <i>/</i>东 南        <i>/</i>
+          3室1厅1卫        <span class="hide">
+          <i>/</i>
+          高楼层                        （18层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--owner_reco">业主自荐</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">1天前维护</span>
+              </p>
+            <span class="content__list--item-price"><em>8500</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ2193681905277206528"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="18"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973522"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="18"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=18&housedel_id=BJ2193681905277206528"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2193681905277206528&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2193681905277206528.html"
+      title="整租·佟馨家园D区 2室1厅 南/北">
+        <img
+          alt="整租·佟馨家园D区 2室1厅 南/北_佟馨家园D区租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/lease-image/house/0073227e622e19f201c1fc4cccf0d1b4.jpeg.250x182.jpg"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2193681905277206528.html">
+          整租·佟馨家园D区 2室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/daxingqu/">大兴区</a>-<a href="/zufang/yihezhuang/" target="_blank">义和庄</a>-<a title="佟馨家园D区" href="/zufang/c1111027373955/" target="_blank">佟馨家园D区</a>
+        <i>/</i>
+        79.70㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （18层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>2800</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2234643637113716736"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="19"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973523"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="19"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=19&housedel_id=BJ2234643637113716736"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2234643637113716736&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2234643637113716736.html"
+      title="整租·新城市经典 3室1厅 东北">
+        <img
+          alt="整租·新城市经典 3室1厅 东北_新城市经典租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_nqXNbRxDb.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2234643637113716736.html">
+          整租·新城市经典 3室1厅 东北        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/fengtaiqu/">丰台区</a>-<a href="/zufang/kejiyuanqu/" target="_blank">科技园区</a>-<a title="新城市经典" href="/zufang/c1111027380641/" target="_blank">新城市经典</a>
+        <i>/</i>
+        108.41㎡
+        <i>/</i>东北        <i>/</i>
+          3室1厅2卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （18层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--two_bathroom">双卫生间</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                      </p>
+            <span class="content__list--item-price"><em>7200</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2218952530736447488"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="20"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973524"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="20"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=20&housedel_id=BJ2218952530736447488"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2218952530736447488&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2218952530736447488.html"
+      title="整租·K2清水湾嘉园 3室2厅 西南">
+        <img
+          alt="整租·K2清水湾嘉园 3室2厅 西南_K2清水湾嘉园租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_MJqyQscCT.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2218952530736447488.html">
+          整租·K2清水湾嘉园 3室2厅 西南        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/tongzhouqu1/">通州区</a>-<a href="/zufang/luyuan/" target="_blank">潞苑</a>-<a title="K2清水湾嘉园" href="/zufang/c1120057312498204/" target="_blank">K2清水湾嘉园</a>
+        <i>/</i>
+        83.92㎡
+        <i>/</i>西南        <i>/</i>
+          3室2厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （11层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--gov_certification">官方核验</i>
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                      </p>
+            <span class="content__list--item-price"><em>3800</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ2240441647907209216"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="21"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973525"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="21"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=21&housedel_id=BJ2240441647907209216"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2240441647907209216&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2240441647907209216.html"
+      title="整租·首座御园二区二期 2室1厅 南/北">
+        <img
+          alt="整租·首座御园二区二期 2室1厅 南/北_首座御园二区二期租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc0_Q1o9KJQXw.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2240441647907209216.html">
+          整租·首座御园二区二期 2室1厅 南/北        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/daxingqu/">大兴区</a>-<a href="/zufang/zaoyuan/" target="_blank">枣园</a>-<a title="首座御园二区二期" href="/zufang/c1111056992232/" target="_blank">首座御园二区二期</a>
+        <i>/</i>
+        92.10㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          低楼层                        （14层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            <i class="content__item__tag--first_rent">首次出租</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>3000</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2225165604870946816"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="22"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973526"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="22"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=22&housedel_id=BJ2225165604870946816"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2225165604870946816&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2225165604870946816.html"
+      title="整租·海怡庄园东区 2室1厅 南/北">
+        <img
+          alt="整租·海怡庄园东区 2室1厅 南/北_海怡庄园东区租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_CQSaFKTEM.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2225165604870946816.html">
+          整租·海怡庄园东区 2室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/miyunqu/">密云区</a>-<a href="/zufang/miyunzhen/" target="_blank">密云镇</a>-<a title="海怡庄园东区" href="/zufang/c1120030521754953/" target="_blank">海怡庄园东区</a>
+        <i>/</i>
+        91.42㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （12层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">3天前维护</span>
+              </p>
+            <span class="content__list--item-price"><em>1900</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2236471515132461056"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="23"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973527"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="23"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=23&housedel_id=BJ2236471515132461056"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2236471515132461056&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2236471515132461056.html"
+      title="整租·清乐园 3室2厅 南/北">
+        <img
+          alt="整租·清乐园 3室2厅 南/北_清乐园租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_QKa03PfGT.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2236471515132461056.html">
+          整租·清乐园 3室2厅 南/北        </a>
+                <img src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/good-tag-list.png?_v=20261124152610015" alt="必看好房">
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/daxingqu/">大兴区</a>-<a href="/zufang/jiugong1/" target="_blank">旧宫</a>-<a title="清乐园" href="/zufang/c1111027378860/" target="_blank">清乐园</a>
+        <i>/</i>
+        74.00㎡
+        <i>/</i>南 北        <i>/</i>
+          3室2厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                          <span class="content__list--item--time oneline">5天前维护</span>
+              </p>
+            <span class="content__list--item-price"><em>4300</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ2027327709939499008"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="24"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973528"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="24"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=24&housedel_id=BJ2027327709939499008"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2027327709939499008&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2027327709939499008.html"
+      title="整租·仓上小区 1室1厅 南/北">
+        <img
+          alt="整租·仓上小区 1室1厅 南/北_仓上小区租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/lease-image/house/4e8f7806-bd4c-41f0-9af9-f8dccfc5b50d.jpg.250x182.jpg"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2027327709939499008.html">
+          整租·仓上小区 1室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/shunyiqu/">顺义区</a>-<a href="/zufang/shunyicheng/" target="_blank">顺义城</a>-<a title="仓上小区" href="/zufang/c1111027376563/" target="_blank">仓上小区</a>
+        <i>/</i>
+        65.00㎡
+        <i>/</i>南 北        <i>/</i>
+          1室1厅1卫        <span class="hide">
+          <i>/</i>
+          低楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>2400</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2178054663511736320"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="25"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973529"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="25"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=25&housedel_id=BJ2178054663511736320"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2178054663511736320&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2178054663511736320.html"
+      title="整租·鼓楼北街3号 2室1厅 南/北">
+        <img
+          alt="整租·鼓楼北街3号 2室1厅 南/北_鼓楼北街3号租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/pc1_5UApSVYwM.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2178054663511736320.html">
+          整租·鼓楼北街3号 2室1厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/changpingqu/">昌平区</a>-<a href="/zufang/guloudajie/" target="_blank">鼓楼大街</a>-<a title="鼓楼北街3号" href="/zufang/c1111054468494/" target="_blank">鼓楼北街3号</a>
+        <i>/</i>
+        67.30㎡
+        <i>/</i>南 北        <i>/</i>
+          2室1厅1卫        <span class="hide">
+          <i>/</i>
+          中楼层                        （6层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                      </p>
+            <span class="content__list--item-price"><em>2600</em> 元/月</span>
+    </div>
+
+</div>
+<div class="content__list--item"
+    data-el="listItem"
+    data-house_code="939971"
+    data-brand_code="200306017126"
+    data-ad_code="132545725191832488"
+    data-c_type="1"
+    data-position="26"
+    data-total="93856"
+    data-fb_expo_id="rs1184962509421973530"
+    data-t="default"
+    data-strategy_id=""
+    data-click_position="26"
+    data-ad_type="280"
+    data-bid_version="v140141069014025912"
+    data-distribution_type="203500000002"
+    >
+  <a class="link" target="_blank" data-id="939971" href="/apartment/107971.html">
+    <!-- 左边图片 -->
+    <a
+      class="content__list--item--aside" target="_blank"      href="/apartment/107971.html"
+      title="独栋·方隅服务公寓 北六环店 长租专属/保租房直租/0中介费/可办居住证/民用水电/近沙河 1室1厅">
+        <img
+        alt="独栋·方隅服务公寓 北六环店 长租专属/保租房直租/0中介费/可办居住证/民用水电/近沙河 1室1厅_南百路百善段108号院(一区)租房"
+        src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+        data-src="https://ke-image.ljcdn.com/wanjia/4b8355399d331f5cbbe2ac4deb9db9a6-1779702837173/02ceab9058fa54ec35ff68292f5f5af0.jpg.250x182.jpg"
+        class="lazyload">
+        <!-- 是否展示vr图片 -->
+                  <i class="vr-logo"></i>
+                <!-- 广告标签 -->
+            </a>
+    <!-- 右边内容 -->
+    <div class="content__list--item--main">
+      <!-- title -->
+      <p class="content__list--item--title twoline">
+        <a target="_blank" href="/apartment/107971.html">
+          独栋·方隅服务公寓 北六环店 长租专属/保租房直租/0中介费/可办居住证/民用水电/近沙河 1室1厅        </a>
+      </p>
+      <!-- house info -->
+      <p class="content__list--item--des">
+                  <span class="room__left">仅剩1间</span>
+          <i>/</i>
+                40.00㎡
+        <i>/</i>1间在租        <i>/</i>
+        1室1厅1卫      </p>
+      <!-- tags -->
+      <p class="content__list--item--bottom oneline">
+                  <i class="content__item__tag--authorization_apartment">独栋公寓</i>
+                  <i class="content__item__tag--decoration">精装</i>
+                  <i class="content__item__tag--open_kitchen">开放厨房</i>
+                  <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+              </p>
+      <!-- brand -->
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            方隅服务公寓          </span>
+                          <span class="content__list--item--time">今天维护</span>
+              </p>
+      <!-- gr -->
+            <!-- price -->
+      <span class="content__list--item-price"><em>3000</em> 元/月</span>
+    </div>
+  </a>
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="省心租"
+  data-house_code="BJ2121827501155024896"
+  data-brand_code="200306004772"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="27"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973531"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="27"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=27&housedel_id=BJ2121827501155024896"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2121827501155024896&house_type=省心租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2121827501155024896.html"
+      title="整租·北京城建北京密码 3房间 复式 南/北">
+        <img
+          alt="整租·北京城建北京密码 3房间 复式 南/北_北京城建北京密码租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182_1.png?_v=20261124152610015"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                <!-- 是否展示省心租图片 -->
+                    <i class="sxz-logo"></i>
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2121827501155024896.html">
+          整租·北京城建北京密码 3房间 复式 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/daxingqu/">大兴区</a>-<a href="/zufang/daxingqita11/" target="_blank">大兴其它</a>-<a title="北京城建北京密码" href="/zufang/c1111063598637/" target="_blank">北京城建北京密码</a>
+        <i>/</i>
+        61.82㎡
+        <i>/</i>南 北        <i>/</i>
+          3房间2卫        <span class="hide">
+          <i>/</i>
+          低楼层                        （7层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--ziying_sxz">自营</i>
+            <i class="content__item__tag--is_new">新上</i>
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--central_heating">集中供暖</i>
+            <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+            <i class="content__item__tag--two_bathroom">双卫生间</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            贝壳优选          </span>
+                          <span class="content__list--item--time oneline">今天维护</span>
+              </p>
+            <span class="content__list--item-price"><em>2310</em> 元/月</span>
+    </div>
+
+</div>
+<div
+  class="content__list--item"
+  data-el="listItem"
+  data-bu_desc="普租"
+  data-house_code="BJ2108502330621034496"
+  data-brand_code="200301001000"
+  data-ad_code="0"
+  data-bid_version=""
+  data-c_type="1"
+  data-position="28"
+  data-total="93856"
+  data-fb_expo_id="rs1184962509421973532"
+  data-t="default"
+  data-strategy_id=""
+  data-click_position="28"
+  data-ad_type="0"
+  data-distribution_type="203500000001"
+  data-event_id="80250"
+  data-event_action="click_position=28&housedel_id=BJ2108502330621034496"
+  data-event_position="click_position"
+  data-event_send="no"
+  data-rank_score="-1"
+  data-operation_score="0"
+  exposure-event_name="Module_View"
+  exposure-event_uicode="rentalList"
+  exposure-event_id="80249"
+  exposure-event_action="housedel_id=BJ2108502330621034496&house_type=普租"
+  >
+    <a
+      class="content__list--item--aside" target="_blank"      href="/zufang/BJ2108502330621034496.html"
+      title="整租·水墨林溪 3室2厅 南/北">
+        <img
+          alt="整租·水墨林溪 3室2厅 南/北_水墨林溪租房"
+          src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+          data-src="https://ke-image.ljcdn.com/110000-inspection/c614943b-5020-4369-86a1-f80bc5bc3dec_1000.jpg!m_fill,w_250,h_182,l_fbk,o_auto"
+          class="lazyload">
+        <!-- 是否展示vr图片 -->
+                    <i class="vr-logo"></i>
+                <!-- 是否展示省心租图片 -->
+                
+        <!-- 广告标签 -->
+            </a>
+    <div class="content__list--item--main">
+      <p class="content__list--item--title">
+        <a class="twoline" target="_blank" href="/zufang/BJ2108502330621034496.html">
+          整租·水墨林溪 3室2厅 南/北        </a>
+                      </p>
+      <p class="content__list--item--des">
+                <a target="_blank" href="/zufang/fangshanqu/">房山区</a>-<a href="/zufang/yancun/" target="_blank">阎村</a>-<a title="水墨林溪" href="/zufang/c1111027379495/" target="_blank">水墨林溪</a>
+        <i>/</i>
+        116.85㎡
+        <i>/</i>南 北        <i>/</i>
+          3室2厅2卫        <span class="hide">
+          <i>/</i>
+          高楼层                        （11层）
+                  </span>
+      </p>
+      <p class="content__list--item--bottom oneline">
+            <i class="content__item__tag--gov_certification">官方核验</i>
+            <i class="content__item__tag--decoration">精装</i>
+            <i class="content__item__tag--two_bathroom">双卫生间</i>
+            <i class="content__item__tag--is_key">随时看房</i>
+            </p>
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            链家          </span>
+                      </p>
+            <span class="content__list--item-price"><em>3750</em> 元/月</span>
+    </div>
+
+</div>
+<div class="content__list--item"
+    data-el="listItem"
+    data-house_code="939994"
+    data-brand_code="200306017126"
+    data-ad_code="132545681953276840"
+    data-c_type="1"
+    data-position="29"
+    data-total="93856"
+    data-fb_expo_id="rs1184962509421973533"
+    data-t="default"
+    data-strategy_id=""
+    data-click_position="29"
+    data-ad_type="280"
+    data-bid_version="v140141082466731104"
+    data-distribution_type="203500000002"
+    >
+  <a class="link" target="_blank" data-id="939994" href="/apartment/107972.html">
+    <!-- 左边图片 -->
+    <a
+      class="content__list--item--aside" target="_blank"      href="/apartment/107972.html"
+      title="独栋·方隅服务公寓 沙河店 可短租/民用水电带超大免费健身房/押一付一/公寓直租 1室1厅">
+        <img
+        alt="独栋·方隅服务公寓 沙河店 可短租/民用水电带超大免费健身房/押一付一/公寓直租 1室1厅_南百路百善段108号院(一区)租房"
+        src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/default/250-182.png?_v=20261124152610015"
+        data-src="https://ke-image.ljcdn.com/wanjia/4b8355399d331f5cbbe2ac4deb9db9a6-1779702476985/c52c9a1b13d68ddc4f8dbff4a2c63446.jpg.250x182.jpg"
+        class="lazyload">
+        <!-- 是否展示vr图片 -->
+                  <i class="vr-logo"></i>
+                <!-- 广告标签 -->
+            </a>
+    <!-- 右边内容 -->
+    <div class="content__list--item--main">
+      <!-- title -->
+      <p class="content__list--item--title twoline">
+        <a target="_blank" href="/apartment/107972.html">
+          独栋·方隅服务公寓 沙河店 可短租/民用水电带超大免费健身房/押一付一/公寓直租 1室1厅        </a>
+      </p>
+      <!-- house info -->
+      <p class="content__list--item--des">
+                  <span class="room__left">仅剩1间</span>
+          <i>/</i>
+                40.00㎡
+        <i>/</i>1间在租        <i>/</i>
+        1室1厅1卫      </p>
+      <!-- tags -->
+      <p class="content__list--item--bottom oneline">
+                  <i class="content__item__tag--authorization_apartment">独栋公寓</i>
+                  <i class="content__item__tag--decoration">精装</i>
+                  <i class="content__item__tag--open_kitchen">开放厨房</i>
+                  <i class="content__item__tag--deposit_1_pay_1">押一付一</i>
+              </p>
+      <!-- brand -->
+      <p class="content__list--item--brand oneline">
+                  <span class="brand">
+            方隅服务公寓          </span>
+                          <span class="content__list--item--time">今天维护</span>
+              </p>
+      <!-- gr -->
+            <!-- price -->
+      <span class="content__list--item-price"><em>3000</em> 元/月</span>
+    </div>
+  </a>
+</div>
+        </div>
+
+        <!-- 列表分页模块 -->
+        <div class="content__pg" data-el="page_navigation" data-url="/zufang/pg{page}/" data-totalPage=100 data-curPage=1>
+        </div>
+
+        <ul style="display:hidden">
+                      <li><a href="/zufang/pg2/"></a></li>
+                      <li><a href="/zufang/pg3/"></a></li>
+                      <li><a href="/zufang/pg4/"></a></li>
+                      <li><a href="/zufang/pg5/"></a></li>
+                      <li><a href="/zufang/pg6/"></a></li>
+                      <li><a href="/zufang/pg7/"></a></li>
+                      <li><a href="/zufang/pg8/"></a></li>
+                      <li><a href="/zufang/pg9/"></a></li>
+                      <li><a href="/zufang/pg10/"></a></li>
+                      <li><a href="/zufang/pg11/"></a></li>
+                      <li><a href="/zufang/pg12/"></a></li>
+                      <li><a href="/zufang/pg13/"></a></li>
+                      <li><a href="/zufang/pg14/"></a></li>
+                      <li><a href="/zufang/pg15/"></a></li>
+                      <li><a href="/zufang/pg16/"></a></li>
+                      <li><a href="/zufang/pg17/"></a></li>
+                      <li><a href="/zufang/pg18/"></a></li>
+                      <li><a href="/zufang/pg19/"></a></li>
+                      <li><a href="/zufang/pg20/"></a></li>
+                      <li><a href="/zufang/pg21/"></a></li>
+                      <li><a href="/zufang/pg22/"></a></li>
+                      <li><a href="/zufang/pg23/"></a></li>
+                      <li><a href="/zufang/pg24/"></a></li>
+                      <li><a href="/zufang/pg25/"></a></li>
+                      <li><a href="/zufang/pg26/"></a></li>
+                      <li><a href="/zufang/pg27/"></a></li>
+                      <li><a href="/zufang/pg28/"></a></li>
+                      <li><a href="/zufang/pg29/"></a></li>
+                      <li><a href="/zufang/pg30/"></a></li>
+                      <li><a href="/zufang/pg31/"></a></li>
+                      <li><a href="/zufang/pg32/"></a></li>
+                      <li><a href="/zufang/pg33/"></a></li>
+                      <li><a href="/zufang/pg34/"></a></li>
+                      <li><a href="/zufang/pg35/"></a></li>
+                      <li><a href="/zufang/pg36/"></a></li>
+                      <li><a href="/zufang/pg37/"></a></li>
+                      <li><a href="/zufang/pg38/"></a></li>
+                      <li><a href="/zufang/pg39/"></a></li>
+                      <li><a href="/zufang/pg40/"></a></li>
+                      <li><a href="/zufang/pg41/"></a></li>
+                      <li><a href="/zufang/pg42/"></a></li>
+                      <li><a href="/zufang/pg43/"></a></li>
+                      <li><a href="/zufang/pg44/"></a></li>
+                      <li><a href="/zufang/pg45/"></a></li>
+                      <li><a href="/zufang/pg46/"></a></li>
+                      <li><a href="/zufang/pg47/"></a></li>
+                      <li><a href="/zufang/pg48/"></a></li>
+                      <li><a href="/zufang/pg49/"></a></li>
+                      <li><a href="/zufang/pg50/"></a></li>
+                      <li><a href="/zufang/pg51/"></a></li>
+                      <li><a href="/zufang/pg52/"></a></li>
+                      <li><a href="/zufang/pg53/"></a></li>
+                      <li><a href="/zufang/pg54/"></a></li>
+                      <li><a href="/zufang/pg55/"></a></li>
+                      <li><a href="/zufang/pg56/"></a></li>
+                      <li><a href="/zufang/pg57/"></a></li>
+                      <li><a href="/zufang/pg58/"></a></li>
+                      <li><a href="/zufang/pg59/"></a></li>
+                      <li><a href="/zufang/pg60/"></a></li>
+                      <li><a href="/zufang/pg61/"></a></li>
+                      <li><a href="/zufang/pg62/"></a></li>
+                      <li><a href="/zufang/pg63/"></a></li>
+                      <li><a href="/zufang/pg64/"></a></li>
+                      <li><a href="/zufang/pg65/"></a></li>
+                      <li><a href="/zufang/pg66/"></a></li>
+                      <li><a href="/zufang/pg67/"></a></li>
+                      <li><a href="/zufang/pg68/"></a></li>
+                      <li><a href="/zufang/pg69/"></a></li>
+                      <li><a href="/zufang/pg70/"></a></li>
+                      <li><a href="/zufang/pg71/"></a></li>
+                      <li><a href="/zufang/pg72/"></a></li>
+                      <li><a href="/zufang/pg73/"></a></li>
+                      <li><a href="/zufang/pg74/"></a></li>
+                      <li><a href="/zufang/pg75/"></a></li>
+                      <li><a href="/zufang/pg76/"></a></li>
+                      <li><a href="/zufang/pg77/"></a></li>
+                      <li><a href="/zufang/pg78/"></a></li>
+                      <li><a href="/zufang/pg79/"></a></li>
+                      <li><a href="/zufang/pg80/"></a></li>
+                      <li><a href="/zufang/pg81/"></a></li>
+                      <li><a href="/zufang/pg82/"></a></li>
+                      <li><a href="/zufang/pg83/"></a></li>
+                      <li><a href="/zufang/pg84/"></a></li>
+                      <li><a href="/zufang/pg85/"></a></li>
+                      <li><a href="/zufang/pg86/"></a></li>
+                      <li><a href="/zufang/pg87/"></a></li>
+                      <li><a href="/zufang/pg88/"></a></li>
+                      <li><a href="/zufang/pg89/"></a></li>
+                      <li><a href="/zufang/pg90/"></a></li>
+                      <li><a href="/zufang/pg91/"></a></li>
+                      <li><a href="/zufang/pg92/"></a></li>
+                      <li><a href="/zufang/pg93/"></a></li>
+                      <li><a href="/zufang/pg94/"></a></li>
+                      <li><a href="/zufang/pg95/"></a></li>
+                      <li><a href="/zufang/pg96/"></a></li>
+                      <li><a href="/zufang/pg97/"></a></li>
+                      <li><a href="/zufang/pg98/"></a></li>
+                      <li><a href="/zufang/pg99/"></a></li>
+                      <li><a href="/zufang/pg100/"></a></li>
+                  </ul>
+
+      
+      
+              <div style="padding-top:100px;display:block;">
+                                    <a href="https://m-notice.ke.com/apph5/material?sourceId=738868167669870592&amp;sourceTypeCode=2">
+                <img style="margin:0px auto;width:100%;display:block;" class="banner-pic" src="http://image1.ljcdn.com/rent-front-image/d785219f62a39fb8e5146a3f80d710b7.png" alt="">
+              </a>
+                              </div>
+      
+    </div>
+
+          <div class="content__aside">
+                
+
+<div class="download">
+  
+  <div class="qr-code">
+          <img width="94" height="94" src="https://ajax.api.ke.com/qr/getDownloadQr?location=right&amp;ljweb_channel_key=zufang_search" alt="下载贝壳APP">
+        <div class="title">下载贝壳APP</div>
+    <div class="text">
+      <p>扫描上方二维码</p>
+      <p>随时查看新房源</p>
+      <p class="get-more">
+        <a href="//www.ke.com/client/">了解更多
+          <img width="9" height="9" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAGFBMVEUAAACcn6Gfn5+an5+bnqCbnqGfn5+cn6EV6DbuAAAAB3RSTlMA0BAw8LAgvf5k9AAAAEdJREFUKM9jIBOkBqMJhBcqoAmUC6EKmJSjKWEWR1eiiK6ECZsSA3QlzuhKSihRghDA0EJ/BWIoCgzh4YMIZALRYBrMQAkAAF5bGMBkrwzqAAAAAElFTkSuQmCC">
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+                  <div class="download">
+  <div class="qr-code">
+    <img width="120" height="120" src="https://image1.ljcdn.com/rent-front-image/4c35909c88d6d4be68f94ab27a965303.png" alt="贝壳小程序">
+    <div class="title">扫描微信咨询</div>
+  </div>
+</div>
+                <div class="list-recommend" id="listRecommend">
+        </div>
+      </div>
+    
+  </div>
+
+
+  
+  
+</div>
+
+<!-- seo相关路径信息 -->
+<div class="hide">
+  <a href="/zufang/"></a>
+  <a href="/zufang/pg2/"></a>
+  <a href="/zufang/pg3/"></a>
+  <a href="/zufang/pg4/"></a>
+  <a href="/zufang/pg5/"></a>
+  <a href="/zufang/pg6/"></a>
+  <a href="/zufang/pg7/"></a>
+  <a href="/zufang/pg8/"></a>
+  <a href="/zufang/pg9/"></a>
+  <a href="/zufang/pg10/"></a>
+</div>
+
+<!-- 检索出房源结果时，添加检索id埋点 -->
+<input type="hidden" id="queryId" value="1184962508675387392">
+<!-- 底部租房保障bannner -->
+<div class="content-guarantee">
+  <div class="guarantee-content w1150">
+    <img class="guarantee-banner" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/detail/guarantee-2.png?_v=20261124152610015">
+    <div class="mask-banner-box">
+              <img class="banner-qrcode" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/detail/banner_beike.png?_v=20261124152610015">
+          </div>
+    <img data-el="guaranteeBannerClose" class="guarantee-close" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/detail/guarantee-close.png?_v=20261124152610015">
+  </div>
+</div>
+<!-- 左侧租房保障 -->
+<div class="slide-guarantee">
+  <img class="guarantee-slide" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/detail/guarantee-4.png?_v=20261124152610015">
+  <div class="mask-slide-box">
+          <img class="slide-qrcode" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/detail/banner_beike.png?_v=20261124152610015">
+      </div>
+</div>
+<!-- 蒙层 -->
+<div data-el="guaranteePopupClose" class="mask-guarantee">
+  <div class="mask-content">
+    <img class="mask-popup" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/detail/guarantee-5.png?_v=20261124152610015">
+      <div class="mask-qrcode-box">
+                  <img class="mask-qrcode" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/detail/popup_beike.png?_v=20261124152610015">
+              </div>
+    <img data-el="guaranteePopupClose" class="mask-close" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/detail/guarantee-close.png?_v=20261124152610015">
+  </div>
+</div>
+
+
+<!-- 底部留资弹窗 -->
+<!-- <div data-el="fix-bottom-pop" class="fix-bottom-wrap">
+  <div class="bottom-content">
+    <img class="left-img" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/resource/img/bg_agent@2x.png?_v=20261124152610015" alt="底部找房图片">
+    <div class="middle-text">专业经纪人找房更高效</div>
+    <div class="right-percent">
+      <p class="top-text">想找到心仪房源？<span data-el="red-text" class="red-text">请不要频繁操作</span></p>
+      <div class="form-user-info">
+        <div class="login" style="display: none">
+          <input
+            class="bottom-form-item"
+            data-el="phone-user"
+            type="text"
+            value=""
+            name="phone"
+            maxlength="11"
+            placeholder="请输入您的手机号">
+          <button
+            class="submit-btn"
+            data-city_id="110000"
+            data-el="submit-btn">预约咨询</button>
+        </div>
+        <div class="not-login" style="display: none">
+          <div class="not-login-phone">
+            <input
+              class="bottom-form-item bottom-form-phone"
+              data-el="phone-input"
+              type="text"
+              value=""
+              name="phone"
+              maxlength="11"
+              placeholder="请输入您的手机号">
+            <span class="send-msg-code" data-el="msgCode">发送验证码</span>
+          </div>
+          <div>
+            <input
+              class="bottom-form-item"
+              type="text"
+              value=""
+              data-el="inputMsgCode"
+              maxlength="6"
+              placeholder="请输入验证码">
+            <button
+              class="submit-btn"
+              data-city_id="110000"
+              data-el="submit-btn">预约咨询</button>
+          </div>
+        </div>
+      </div>
+      <i data-el="fix-bottom-close" data-event_id="25435" class="close"></i>
+    </div>
+  </div>
+</div>
+ -->
+  <script src="https://s1.ljcdn.com/agent-sj-sdk/1.5.0/agent-sj-sdk.js" crossorigin="anonymous"></script>
+
+<script>
+    g_conf.pageId = 'rentalList';
+  g_conf.requestId = '12141582142651';
+  g_conf.resblockId ='';
+  g_conf.joinstatus ='0';
+  g_conf.pcsource ='beike';
+
+  g_conf.total = '93856';
+  g_conf.cityId = '110000'
+  var __requireList = ['https://s1.ljcdn.com/matrix_pc/dist/pc/src/page/list/index.js?_v=20261124152610015'];
+  document.getElementById('clearUrl').href = '/zufang/brp{min}erp{max}/'.split('zufang/')[0] + 'zufang/';
+
+</script>
+  </div>
+
+    <div class="footer">
+    <div class="footer__wrapper w1150">
+
+      <div class="footer__top">
+        <ul class="footer__light">
+                    <li><a href="/wzdt/">网站地图</a></li>
+                  </ul>
+        <a class="footer__aside hide" href="tel:10109666">客服电话<span>10109666</span></a>
+      </div>
+
+      <div class="footer__middle">
+        <ul data-el="parentList">
+                      <li><a class="cur" data-index="0" target="_blank">城市二手房</a></li>
+                      <li><a class="" data-index="1" target="_blank">房产资讯</a></li>
+                      <li><a class="" data-index="2" target="_blank">城区租房</a></li>
+                  </ul>
+                  <ul data-el="childrenList"  style="display:block">
+                          <li><a href="//bj.ke.com" target="_blank">北京房产网</a></li>
+                          <li><a href="//news.lianjia.com/bj/" target="_blank">北京房产资讯</a></li>
+                      </ul>
+                  <ul data-el="childrenList"  >
+                          <li><a href="//news.lianjia.com/bj/" target="_blank">北京房产资讯</a></li>
+                          <li><a href="//news.lianjia.com/bj/" target="_blank">北京房产资讯</a></li>
+                      </ul>
+                  <ul data-el="childrenList"  >
+                          <li><a href="//bj.lianjia.com/zufang/dongcheng/" target="_blank">东城租房</a></li>
+                          <li><a href="//news.lianjia.com/bj/" target="_blank">北京房产资讯</a></li>
+                      </ul>
+              </div>
+
+      <div class="footer__bottom">
+        <p>天津小屋信息科技有限公司 | <a style="color: #B7BBC3" href="http://beian.miit.gov.cn">津ICP备18000836号</a> |  &copy; Copyright &copy; 2010-2022 ke.com版权所有</p>
+        <p class="hide">京公网安备 11010802024019号</p>
+      </div>
+
+    </div>
+  </div>
+
+<script type="text/javascript">
+  var footerList = JSON.parse(JSON.stringify([{"class":"","title":"\u57ce\u5e02\u4e8c\u624b\u623f","children":[{"title":"\u5317\u4eac\u623f\u4ea7\u7f51","url":"\/\/bj.ke.com"},{"title":"\u5317\u4eac\u623f\u4ea7\u8d44\u8baf","url":"\/\/news.lianjia.com\/bj\/"}]},{"class":"","title":"\u623f\u4ea7\u8d44\u8baf","children":[{"title":"\u5317\u4eac\u623f\u4ea7\u8d44\u8baf","url":"\/\/news.lianjia.com\/bj\/"},{"title":"\u5317\u4eac\u623f\u4ea7\u8d44\u8baf","url":"\/\/news.lianjia.com\/bj\/"}]},{"class":"","title":"\u57ce\u533a\u79df\u623f","children":[{"title":"\u4e1c\u57ce\u79df\u623f","url":"\/\/bj.lianjia.com\/zufang\/dongcheng\/"},{"title":"\u5317\u4eac\u623f\u4ea7\u8d44\u8baf","url":"\/\/news.lianjia.com\/bj\/"}]}]))
+
+</script>
+
+</body>
+
+<!-- 登录弹窗sdk -->
+<script src="https://s1.ljcdn.com/clogin/js/pcLogin.js"></script>
+<script src="https://s1.ljcdn.com/captcha-js-sdk-v2/captcha.js"></script>
+
+<!--动态脚本内容-->
+
+<!-- 页面IM相关配置内容 -->
+
+
+<script type="text/javascript">
+  //引入脚本后
+  var imConf = {
+          "ajaxroot": "\/\/ajax.api.ke.com\/",
+          "imAppid": "BEIKEZUFANG_WEB_20180809",
+          "imAppkey": "f176ed588131309cb6fd3277bf5edf93"
+      }
+</script>
+
+<!-- 设备指纹接入 -->
+<script>
+  window['__abbaidu_2011_subidgetf'] = function () {
+    var subid = document.domain.search('ke.com') > -1 ? 110200 : 100200;
+    return subid;
+  }
+  window['__abbaidu_2011_cb'] = function (responseData) {
+    var fpStr = JSON.stringify({
+      t: responseData,
+      r: location.href,
+      os: 'web',
+      v: '0.1'
+    })
+    var fpBase = window.btoa(fpStr)
+    document.cookie = "srcid=" + fpBase +';path=/';
+  };
+</script>
+<script async="" src="https://dlswbr.baidu.com/heicha/mw/abclite-2011-s2.js"></script><!-- 百度seo自动推送代码 -->
+<script>
+  (function(){var canonicalURL,curProtocol;var x=document.getElementsByTagName("link");if(x.length>0){for(i=0;i<x.length;i++){if(x[i].rel.toLowerCase()=="canonical"&&x[i].href){canonicalURL=x[i].href}}}if(!canonicalURL){curProtocol=window.location.protocol.split(":")[0]}else{curProtocol=canonicalURL.split(":")[0]}if(!canonicalURL){canonicalURL=window.location.href}!function(){var e=/([http|https]:\/\/[a-zA-Z0-9\_\.]+\.baidu\.com)/gi,r=canonicalURL,t=document.referrer;if(!e.test(r)){var n=(String(curProtocol).toLowerCase()==="https")?"https://sp0.baidu.com/9_Q4simg2RQJ8t7jm9iCKT-xh_/s.gif":"//api.share.baidu.com/s.gif";t?(n+="?r="+encodeURIComponent(document.referrer),r&&(n+="&l="+r)):r&&(n+="?l="+r);var i=new Image;i.src=n}}(window)})();
+</script>
+
+<!-- 落地时间因子 -->
+<script type="application/ld+json">
+  {
+    "@context": "https://ziyuan.baidu.com/contexts/cambrian.jsonld",
+    "@id": "https%3A%2F%2Fbj.zu.ke.com%2Fzufang%2F",
+    "appid": "1597146525691227",
+    "pubDate": "2026-12-14T20:57:57",
+    "upDate": "2026-12-14T20:57:57"
+  }
+</script>
+
+
+<!-- 页面依赖JS加载 -->
+
+<!-- common.js线上引入灯塔 -->
+  <script type="text/javascript" src="https://s1.ljcdn.com/matrix_pc/dist/pc/src/common/common.js?_v=20261124152610015" crossorigin="anonymous"></script>
+
+<script>
+  var __basePath = 'https://s1.ljcdn.com/matrix_pc/dist/pc/src?_v=20261124152610015'.split("?") || [];
+  require.config({
+    //baseUrl: __basePath[0],
+    paths: {
+    },
+    urlArgs:  __basePath[1],
+    // 永不超时，requireJs的加载是一种异步机制，它加载js的时候有个默认的超时机制，因为网络原因或者资源找不到等原因引起的
+    //可以修改配置参数waitSeconds (默认为7秒，可以设置为0表示永远不超时，或者大一点的数字)
+    waitSeconds: 15,
+    crossorigin: Boolean('1') //线上环境加该属性,需要再amd.js中单独配置一下
+  });
+  var config = {"fe_root":"https:\/\/s1.ljcdn.com\/matrix_pc\/dist\/pc","version":"20261124152610015","js_ns":"m_pages_zufangSearch","cur_city_id":"110000","cur_city_name":"\u5317\u4eac","cur_city_short":"bj"}
+  ;;(function() {
+    for(var i = 0, len = __requireList.length; i < len; i++) {
+      var item = __requireList[i]
+      item = item.split("?")[0]
+      require([item], function(engine) {
+        engine && engine.init()
+      })
+    }
+  })()
+</script>
+
+<!-- 埋点配置文件 -->
+
+<script>
+// window.$ULOG = window.$ULOG || {};
+window.__UDL_CONFIG = window.__UDL_CONFIG || {}
+window.__UDL_CONFIG.pid = window.__UDL_CONFIG.pid || "bigc_pc_rent"
+window.__UDL_CONFIG.env = ('prod' === 'prod' ? "dac" : 'test')
+window.__UDL_CONFIG["uicode"] = g_conf.pageId || ''
+// 如果是房源详情页，就注入uicode（按老逻辑，链家不注入这个，特殊处理）
+if (g_conf.pageId === 'rentalDetail') {
+  window.__UDL_CONFIG["uicode"] = g_conf.pageId || ''
+  window.__UDL_CONFIG.housedel_id = g_conf.houseCode || ''
+  window.__UDL_CONFIG.bu_desc = g_conf.bu_desc || ''
+}
+
+var _script = document.createElement('script')
+_script.type = 'text/javascript'
+// 该属性是为了配合接入灯塔，所有script标签都需加的属性
+_script.setAttribute('crossorigin', 'anonymous')
+document.getElementsByTagName('head')[0].appendChild(_script)
+// var target = ''
+// if (window.__UDL_CONFIG.env === 'test') {
+//   target = '//test.dig.lianjia.com/bigc.gif'
+//   if(location.host.indexOf('lianjia') > -1){
+//     target = '//test.dig.lianjia.com/t.gif'
+//   }
+// }
+// if (window.__UDL_CONFIG.env === 'lianjia') {
+//   target = '//dig.lianjia.com/t.gif'
+// }
+// if (window.__UDL_CONFIG.env === 'dac') {
+//   target = '//dig.lianjia.com/bigc.gif'
+// }
+// window.$ULOG.target = target
+if(window.__UDL_CONFIG.env === 'test'){
+  // _script.src='//s1.ljcdn.com/dig-log/static/2.1.0/lianjiaUlog.js?' + __basePath[1]
+  // test
+  // _script.src='//test-s1.ljcdn.com/matrix_pc/dist/pc/third/dig.js?' + __basePath[1]
+  // preview
+  _script.src='//preview-s1.ljcdn.com/matrix_pc/dist/pc/third/dig.js?' + __basePath[1]
+}else{
+  // _script.src='//s1.ljcdn.com/dig-log/static/2.1.0/lianjiaUlog.js?' + __basePath[1]
+  _script.src='//s1.ljcdn.com/matrix_pc/dist/pc/third/dig.js?' + __basePath[1]
+}
+</script>
+
+<!-- captcha sdk -->
+<script src="//s1.ljcdn.com/captcha-js-sdk-v2/captcha.js" crossorigin="anonymous"></script>
+
+<!-- 反爬 sdk -->
+<script src="https://s1.ljcdn.com/iceman/index.js" data-service="pc-rent" crossorigin="anonymous"></script>
+
+</html>
