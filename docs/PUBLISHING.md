@@ -31,7 +31,7 @@ git push -u origin main
 
 ## 3. 提交社区目录
 
-向 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提 PR，只新增一个文件 `data/plugins/<owner>__<repo>.yml`。建议条目内容如下（把 `<owner>` 和 `<repo>` 替换为真实仓库名）：
+向 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提 PR，只新增一个文件 `data/plugins/<owner>__<repo>.yml`。本仓库的条目内容如下：
 
 ```yaml
 url: https://github.com/suger93c-sudo/dsh-rental-advisor
@@ -43,6 +43,8 @@ description:
 ```
 
 对应文件路径应为 `data/plugins/suger93c-sudo__dsh-rental-advisor.yml`。
+
+仓库创建时间为 2026-12-14 13:37:31 UTC；社区要求仓库创建满 1 天，因此最早可在 2026-12-15 13:37:31 UTC（北京时间 21:37:31）之后提交收录。
 
 可选图标已备好：`assets/icon-180.png` 是由插件 `icon.svg` 导出的 180px 位图。把仓库推送到 GitHub 后，可以在条目里添加（社区目录只接受 GitHub 托管的位图）：
 
