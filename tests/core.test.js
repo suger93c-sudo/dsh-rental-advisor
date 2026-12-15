@@ -24,7 +24,7 @@ import {
   publicRank,
 } from '../lib/scoring.js';
 import { RentalService } from '../lib/service.js';
-import { RENTAL_TOOL_NAMES } from '../lib/tools.js';
+import { RENTAL_TOOL_NAMES, hostImagePathFor } from '../lib/tools.js';
 import { lookupCommute } from '../lib/amap.js';
 import { estimateCommute, clearPublicGeocodeCache } from '../lib/free-commute.js';
 import { OPENING_MESSAGE } from '../lib/opening.js';
@@ -467,6 +467,8 @@ test('service computes both home and work commute legs and attaches cover photos
   assert.match(item.commuteText, /到现住址：公交 12 分钟（换乘 0 次） \/ 驾车 18 分钟/);
   assert.equal(item.keyTags[0], '到公司 公交32 分钟 / 驾车25 分钟');
   assert.equal(item.imageAttachment.attachmentId, 'photo-both');
+  assert.equal(item.previewPath, null);
+  assert.equal(item.previewMarkdown, null);
   assert.equal(JSON.stringify(result).includes('"score"'), false);
 });
 
@@ -558,10 +560,12 @@ test('service uses free commute estimates as marked ordering signals, not hard f
           transitMinutesMax: 55,
           drivingMinutes: 25,
           drivingDistanceMeters: 5400,
+          straightLineDistanceMeters: 3200,
           homeTransitMinutes: 20,
           homeTransitMinutesMin: 16,
           homeTransitMinutesMax: 28,
           homeDrivingMinutes: 12,
+          homeStraightLineDistanceMeters: 2800,
         }]]),
         report: {
           configured: false,
@@ -596,12 +600,16 @@ test('service uses free commute estimates as marked ordering signals, not hard f
   assert.equal(item.commuteTimes.estimated, true);
   assert.equal(item.commuteTimes.transitMinutesMin, 30);
   assert.equal(item.commuteTimes.transitMinutesMax, 55);
+  assert.equal(item.commuteTimes.straightLineDistanceMeters, 3200);
   assert.equal(item.commute.estimated, true);
+  assert.equal(item.commute.distanceMeters, 3200);
   assert.ok(item.cautions.some((text) => text.includes('不用于 40 分钟上限硬筛选')));
   assert.match(item.commuteText, /公交 约 30–55 分钟（估算）/);
+  assert.match(item.commuteText, /直线约 3\.2 公里/);
   assert.match(item.commuteText, /免费粗估，非实际路线/);
   assert.ok(item.keyTags[0].includes('估算'));
   assert.ok(item.keyTags[0].includes('30–55'));
+  assert.ok(item.keyTags[1].includes('直线约 3.2 公里'));
   assert.ok(result.notices.some((text) => text.includes('只用于排序参考')));
   assert.equal(JSON.stringify(result).includes('"score"'), false);
 });
@@ -662,9 +670,370 @@ test('keyless commute estimator uses Photon + OSRM and marks every value estimat
   assert.equal(info.transitMinutes, 43);
   assert.equal(info.homeTransitMinutesMin, 21);
   assert.equal(info.homeTransitMinutesMax, 43);
+  assert.ok(info.straightLineDistanceMeters > 2500 && info.straightLineDistanceMeters < 5000);
+  assert.ok(info.homeStraightLineDistanceMeters > 7000 && info.homeStraightLineDistanceMeters < 12000);
+  assert.equal(lookup.report.distanceAvailable, 1);
+  assert.equal(lookup.report.routeEstimationError, null);
   assert.equal(requested.filter((url) => url.hostname === 'photon.komoot.io').length, 3);
   assert.equal(requested.filter((url) => url.hostname === 'routing.openstreetmap.de').length, 1);
   assert.ok(requested.every((url) => url.searchParams.get('lang') !== 'zh'));
+});
+
+test('unresolved or missing target addresses block results and ask the user to change address', async () => {
+  const listed = makeListing({ id: 'ke:target-block', rent: 4500 });
+  const mock = sourceMock({ ke: [listed], fang: [], wellcee: [] });
+  let lookupCalls = 0;
+  const service = new RentalService({
+    config: { amapKey: 'test-key' },
+    searchSourceFn: mock,
+    lookupCommuteFn: async () => {
+      lookupCalls += 1;
+      return {
+        byId: new Map(),
+        report: {
+          configured: true,
+          engine: 'amap',
+          anchor: 'work',
+          requested: 1,
+          checked: 0,
+          originError: null,
+          destinationError: '公司地址定位失败：公开地图没有找到“不存在的公司XYZ”',
+          error: '公司地址定位失败：公开地图没有找到“不存在的公司XYZ”',
+          failures: [],
+          warnings: [],
+        },
+      };
+    },
+  });
+  const blocked = await service.search('session-target-block', {
+    criteria: {
+      budgetMax: 6000,
+      districts: ['朝阳区'],
+      commute: { origin: '望京花园', destination: '不存在的公司XYZ', anchor: 'work', mode: 'transit' },
+    },
+    pagesPerSource: 1,
+  });
+  assert.equal(blocked.ok, true);
+  assert.equal(blocked.status, 'address_unresolved');
+  assert.deepEqual(blocked.results, []);
+  assert.equal(lookupCalls, 1);
+  assert.equal(blocked.blockingIssue.type, 'address_unresolved');
+  assert.equal(blocked.blockingIssue.role, 'destination');
+  assert.equal(blocked.blockingIssue.address, '不存在的公司XYZ');
+  assert.match(blocked.blockingIssue.error, /公司地址定位失败/);
+  assert.match(blocked.message, /本轮不返回任何房源/);
+  assert.match(blocked.message, /更换或补充更完整的地址/);
+  assert.ok(blocked.notices.some((text) => text.includes('本轮已停止返回房源')));
+  assert.equal(blocked.inspectionQueue.length, 0);
+
+  let missingLookupCalls = 0;
+  const missingService = new RentalService({
+    config: { amapKey: 'test-key' },
+    searchSourceFn: mock,
+    lookupCommuteFn: async () => {
+      missingLookupCalls += 1;
+      throw new Error('must not query commute without the anchor address');
+    },
+  });
+  const missing = await missingService.search('session-target-missing', {
+    criteria: {
+      budgetMax: 6000,
+      districts: ['朝阳区'],
+      commute: { origin: '望京花园', anchor: 'work', mode: 'transit' },
+    },
+    pagesPerSource: 1,
+  });
+  assert.equal(missing.status, 'address_missing');
+  assert.deepEqual(missing.results, []);
+  assert.equal(missingLookupCalls, 0);
+  assert.equal(missing.blockingIssue.type, 'address_missing');
+  assert.equal(missing.blockingIssue.role, 'destination');
+  assert.equal(missing.blockingIssue.address, null);
+  assert.match(missing.message, /缺少通勤目标地址/);
+
+  const unavailableService = new RentalService({
+    searchSourceFn: mock,
+    estimateCommuteFn: async ({ candidates }) => ({
+      byId: new Map(candidates.map(({ listing }) => [listing.id, {
+        estimated: true,
+        estimateProvider: 'OpenStreetMap',
+        message: '路网服务返回 code=NoRoute',
+      }])),
+      report: {
+        configured: false,
+        engine: 'osm-estimate',
+        estimated: true,
+        anchor: 'work',
+        requested: candidates.length,
+        checked: 0,
+        destinationError: null,
+        originError: null,
+        error: '免费通勤估算失败：路网服务返回 code=NoRoute',
+        failures: [],
+        warnings: [],
+      },
+    }),
+  });
+  const unavailable = await unavailableService.search('session-target-unavailable', {
+    criteria: {
+      budgetMax: 6000,
+      districts: ['朝阳区'],
+      commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'transit' },
+    },
+    pagesPerSource: 1,
+  });
+  assert.equal(unavailable.status, 'commute_unavailable');
+  assert.deepEqual(unavailable.results, []);
+  assert.equal(unavailable.blockingIssue.type, 'commute_unavailable');
+  assert.equal(unavailable.blockingIssue.role, 'destination');
+  assert.equal(unavailable.blockingIssue.address, '国贸');
+  assert.match(unavailable.message, /无法取得通勤时间或直线距离/);
+  assert.equal(unavailable.commuteReport.estimated, true);
+});
+
+test('keyless estimator keeps straight-line distances when the routing service is unavailable', async () => {
+  clearPublicGeocodeCache();
+  const points = {
+    '望京花园': [116.467, 40.0068],
+    '国贸': [116.4556, 39.907],
+    '测试小区': [116.48, 39.93],
+  };
+  const fakeFetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.hostname === 'photon.komoot.io') {
+      const q = url.searchParams.get('q');
+      const coords = points[q];
+      return new Response(JSON.stringify(coords ? {
+        features: [{
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: coords },
+          properties: { name: q, city: '北京市', countrycode: 'CN', osm_value: 'residential' },
+        }],
+      } : { features: [] }), { status: 200 });
+    }
+    if (url.hostname === 'routing.openstreetmap.de') {
+      return new Response('temporarily unavailable', { status: 503 });
+    }
+    throw new Error(`unexpected public map URL ${url}`);
+  };
+  const lookup = await estimateCommute({
+    candidates: [{ listing: makeListing({ id: 'ke:straight-fallback', latitude: null, longitude: null, community: '测试小区' }) }],
+    commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'transit' },
+    fetchFn: fakeFetch,
+    respectRateLimits: false,
+  });
+  const info = lookup.byId.get('ke:straight-fallback');
+  assert.equal(lookup.report.checked, 0);
+  assert.equal(lookup.report.distanceAvailable, 1);
+  assert.equal(lookup.report.distanceFallback, true);
+  assert.match(lookup.report.routeEstimationError, /路网服务不可用/);
+  assert.equal(lookup.report.error, null);
+  assert.ok(lookup.report.warnings.some((text) => text.includes('直线距离')));
+  assert.equal(info.transitMinutes, undefined);
+  assert.equal(info.drivingMinutes, undefined);
+  assert.ok(info.straightLineDistanceMeters > 2500 && info.straightLineDistanceMeters < 5000);
+  assert.ok(info.homeStraightLineDistanceMeters > 7000 && info.homeStraightLineDistanceMeters < 12000);
+  assert.match(info.message, /直线距离不是通勤时间/);
+});
+
+test('straight-line distance dominates ordering and is labelled when minutes are unavailable', async () => {
+  const near = makeListing({
+    id: 'ke:distance-near', title: '近处小房', rent: 4800, area: 30, bedrooms: 1, layout: '1室1厅1卫',
+    community: '近处小区', tags: [], orientation: '北', floor: '低楼层（共6层）',
+  });
+  const far = makeListing({
+    id: 'ke:distance-far', title: '远处大房', rent: 2500, area: 100, bedrooms: 3, layout: '3室1厅1卫',
+    community: '远处小区', tags: ['近地铁', '有电梯', '精装', '朝南'], orientation: '南', floor: '中楼层（共18层）',
+  });
+  const service = new RentalService({
+    searchSourceFn: sourceMock({ ke: [far, near], fang: [], wellcee: [] }),
+    estimateCommuteFn: async ({ candidates }) => ({
+      byId: new Map(candidates.map(({ listing }) => [listing.id, listing.id === near.id
+        ? {
+          estimated: true,
+          estimateProvider: 'OpenStreetMap',
+          locationPrecision: 'community',
+          locationName: '近处小区',
+          straightLineDistanceMeters: 2000,
+          message: '道路路线估算未完成：路网服务不可用。已使用直线距离辅助排序，直线距离不是通勤时间',
+        }
+        : {
+          estimated: true,
+          estimateProvider: 'OpenStreetMap',
+          locationPrecision: 'community',
+          locationName: '远处小区',
+          straightLineDistanceMeters: 18000,
+          message: '道路路线估算未完成：路网服务不可用。已使用直线距离辅助排序，直线距离不是通勤时间',
+        }])),
+      report: {
+        configured: false,
+        engine: 'osm-estimate',
+        estimated: true,
+        attribution: '© OpenStreetMap 贡献者；Photon（komoot）；FOSSGIS OSRM',
+        anchor: 'work',
+        requested: candidates.length,
+        checked: 0,
+        distanceAvailable: candidates.length,
+        distanceFallback: true,
+        routeEstimationError: '没有成功估算任何候选的道路通勤时间',
+        failures: [],
+        warnings: ['路网不可用，已使用直线距离辅助排序'],
+        error: null,
+      },
+    }),
+  });
+  const result = await service.search('session-distance-ranking', {
+    criteria: {
+      budgetMax: 6000,
+      districts: ['朝阳区'],
+      primaryType: 'value',
+      commute: { destination: '国贸', anchor: 'work', mode: 'transit' },
+    },
+    pagesPerSource: 1,
+  });
+  assert.equal(result.status, 'ok');
+  assert.equal(result.blockingIssue, null);
+  assert.equal(result.results.length, 2);
+  assert.equal(result.results[0].listingId, near.id, 'a close home should outrank a far one even when value is the secondary preference');
+  assert.equal(result.results[0].commuteTimes.straightLineDistanceMeters, 2000);
+  assert.equal(result.results[0].commuteTimes.transitMinutes, null);
+  assert.match(result.results[0].commuteText, /到公司：直线约 2\.0 公里（仅用于距离排序，不是通勤时间）/);
+  assert.doesNotMatch(result.results[0].commuteText, /分钟（估算）/);
+  assert.equal(result.commuteReport.error, null);
+  assert.equal(result.commuteReport.distanceFallback, true);
+  assert.equal(result.commuteReport.distanceAvailable, 2);
+  assert.ok(result.notices.some((text) => text.includes('路网路线估算未完成')));
+  assert.ok(result.notices.some((text) => text.includes('直线距离不是通勤时间')));
+  assert.equal(JSON.stringify(result).includes('"score"'), false);
+
+  const commutePrimary = await service.search('session-distance-ranking', {
+    criteria: { primaryType: 'commute' },
+  });
+  const nearby = commutePrimary.results[0];
+  assert.equal(nearby.listingId, near.id);
+  assert.equal(nearby.keyTags[0], '到公司直线约 2.0 公里');
+  assert.ok(nearby.keyTags.includes('仅按直线距离排序'));
+  assert.equal(nearby.cautions.some((text) => text.includes('仅用于距离排序，不是通勤时间')), true);
+});
+
+test('a failed non-anchor endpoint stays a warning when the anchor commute succeeds', async () => {
+  const listed = makeListing({ id: 'ke:anchor-ok', rent: 4500 });
+  const mock = sourceMock({ ke: [listed], fang: [], wellcee: [] });
+  let received = null;
+  const service = new RentalService({
+    searchSourceFn: mock,
+    estimateCommuteFn: async (input) => {
+      received = input;
+      return {
+        byId: new Map([[listed.id, {
+          estimated: true,
+          estimateProvider: 'OpenStreetMap',
+          locationPrecision: 'community',
+          locationName: '望京花园',
+          transitMinutes: 30,
+          transitMinutesMin: 22,
+          transitMinutesMax: 48,
+          drivingMinutes: 20,
+          drivingDistanceMeters: 6200,
+          message: null,
+        }]]),
+        report: {
+          configured: false,
+          engine: 'osm-estimate',
+          estimated: true,
+          attribution: '© OpenStreetMap contributors',
+          anchor: 'work',
+          destinationAddress: '国贸，北京市',
+          originError: '现住址地址定位失败：公开地图没有找到“无法定位的现住址”',
+          destinationError: null,
+          requested: 1,
+          checked: 1,
+          failures: [],
+          warnings: ['现住址地址定位失败：公开地图没有找到“无法定位的现住址”'],
+          error: null,
+        },
+      };
+    },
+  });
+  const result = await service.search('session-anchor-ok', {
+    criteria: {
+      budgetMax: 6000,
+      districts: ['朝阳区'],
+      commute: { origin: '无法定位的现住址', destination: '国贸', anchor: 'work', mode: 'both' },
+    },
+    pagesPerSource: 1,
+  });
+  assert.equal(received.commute.anchor, 'work');
+  assert.equal(result.status, 'ok');
+  assert.equal(result.blockingIssue, null);
+  assert.equal(result.results.length, 1);
+  assert.equal(result.results[0].commuteTimes.transitMinutes, 30);
+  assert.match(result.commuteReport.originError, /现住址地址定位失败/);
+});
+
+test('saved photos get local DSH preview metadata for result cards', async () => {
+  const listed = makeListing({ id: 'ke:preview', rent: 4500 });
+  const mock = sourceMock({ ke: [listed], fang: [], wellcee: [] });
+  const service = new RentalService({
+    searchSourceFn: mock,
+    fetchImageFn: async () => ({ data: new Uint8Array([1, 2, 3]), mediaType: 'image/jpeg', bytes: 3 }),
+  });
+  const fakeAttachment = { attachmentId: 'sha256:cover', mediaType: 'image/jpeg', bytes: 3, width: 120, height: 90 };
+  const hostPath = 'C:\\Users\\Test User\\.dsh\\attachments\\obj #1 (a).jpg';
+  let pathLookups = 0;
+  const saved = await service.search('session-preview', {
+    criteria: { budgetMax: 6000, districts: ['朝阳区'], primaryType: 'value' },
+    pagesPerSource: 1,
+  }, {
+    saveImage: async () => fakeAttachment,
+    imageHostPath: (attachment) => {
+      pathLookups += 1;
+      assert.equal(attachment, fakeAttachment);
+      return hostPath;
+    },
+  });
+  const item = saved.results[0];
+  assert.equal(item.imageAttachment.attachmentId, 'sha256:cover');
+  assert.equal(item.imageHostPath, undefined);
+  assert.equal(item.previewPath, 'C:/Users/Test User/.dsh/attachments/obj #1 (a).jpg');
+  assert.equal(
+    item.previewMarkdown,
+    '![整租·望京花园 2室1厅 南](C:/Users/Test%20User/.dsh/attachments/obj%20%231%20%28a%29.jpg)',
+  );
+  assert.ok(pathLookups >= 1);
+  assert.ok(JSON.stringify(saved).includes(item.previewMarkdown));
+
+  const inspected = await service.inspectImages('session-preview', {
+    listingId: 'ke:preview', limit: 1,
+  }, {
+    saveImage: async () => ({ ...fakeAttachment, attachmentId: 'sha256:inspect' }),
+    imageHostPath: () => hostPath,
+  });
+  assert.equal(inspected.ok, true);
+  assert.equal(inspected.images[0].previewPath, 'C:/Users/Test User/.dsh/attachments/obj #1 (a).jpg');
+  assert.match(inspected.images[0].previewMarkdown, /^!\[整租·望京花园/);
+  assert.match(inspected.images[0].previewMarkdown, /%20%231%20%28a%29\.jpg\)$/);
+
+  const noPreview = new RentalService({
+    searchSourceFn: sourceMock({ ke: [listed], fang: [], wellcee: [] }),
+    fetchImageFn: async () => ({ data: new Uint8Array([1]), mediaType: 'image/jpeg', bytes: 1 }),
+  });
+  const unbacked = await noPreview.search('session-preview-relative', {
+    criteria: { budgetMax: 6000, districts: ['朝阳区'], primaryType: 'value' },
+    pagesPerSource: 1,
+  }, {
+    saveImage: async () => fakeAttachment,
+    imageHostPath: () => 'relative/path.jpg',
+  });
+  assert.equal(unbacked.results[0].previewPath, null);
+  assert.equal(unbacked.results[0].previewMarkdown, null);
+  assert.equal(unbacked.results[0].imageAttachment.attachmentId, 'sha256:cover');
+  assert.equal(unbacked.results[0].imageError, undefined);
+
+  assert.equal(hostImagePathFor({ attachments: {} }, fakeAttachment), null);
+  assert.equal(hostImagePathFor({ attachments: { imageHostPath: () => hostPath } }, fakeAttachment), hostPath);
+  assert.equal(hostImagePathFor({ attachments: { imageHostPath: () => null } }, fakeAttachment), null);
+  assert.equal(hostImagePathFor({ attachments: { imageHostPath: () => { throw new Error('bad attachment'); } } }, fakeAttachment), null);
 });
 
 test('plugin registers four tools, one skill, and one prompt section', async () => {
@@ -683,8 +1052,10 @@ test('plugin registers four tools, one skill, and one prompt section', async () 
   assert.deepEqual(tools.map((tool) => tool.name).sort(), [...RENTAL_TOOL_NAMES].sort());
   assert.equal(skills.length, 1);
   assert.equal(skills[0].name, RENTAL_SKILL_NAME);
-  assert.ok(skills[0].content.replace(/^\s*>\s?/gm, '').includes(OPENING_MESSAGE));
+  assert.ok(skills[0].content.replace(/\r\n/g, '\n').replace(/^\s*>\s?/gm, '').includes(OPENING_MESSAGE));
   assert.ok(sections[0].text.includes(OPENING_MESSAGE));
+  assert.ok(skills[0].content.includes('communities'));
+  assert.ok(sections[0].text.includes('communities'));
   assert.equal(sections.length, 1);
   assert.equal(sections[0].name, 'plugin:dsh-rental-advisor');
 
@@ -694,6 +1065,8 @@ test('plugin registers four tools, one skill, and one prompt section', async () 
     assert.ok(Array.isArray(tool.output.render({}, { ok: true })));
   }
   const searchTool = tools.find((tool) => tool.name === 'rental_search');
+  assert.equal(searchTool.parameters.properties.criteria.properties.communities.type, 'array');
+  assert.match(searchTool.description, /communities/);
   const noSession = await searchTool.execute({}, {});
   assert.equal(noSession.ok, false);
   assert.match(noSession.error, /会话标识/);
@@ -723,4 +1096,315 @@ test('plugin registers four tools, one skill, and one prompt section', async () 
   });
   assert.ok(searchBlocks.find((block) => block.type === 'image')?.attachment.attachmentId === 'cover-x');
   assert.equal(JSON.parse(searchBlocks[0].text).results[0].imageAttachmentId, 'cover-x');
+});
+
+test('keyless commute estimator never substitutes a district centre for a missing listing location', async () => {
+  clearPublicGeocodeCache();
+  const requested = [];
+  const points = {
+    '望京花园': [116.467, 40.0068],
+    '国贸': [116.4556, 39.907],
+  };
+  let routingCalls = 0;
+  const fakeFetch = async (input) => {
+    const url = new URL(String(input));
+    requested.push(url);
+    if (url.hostname === 'photon.komoot.io') {
+      const coords = points[url.searchParams.get('q')];
+      return new Response(JSON.stringify({
+        features: coords ? [{
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: coords },
+          properties: { name: url.searchParams.get('q'), city: '北京市', countrycode: 'CN', osm_value: 'residential' },
+        }] : [],
+      }), { status: 200 });
+    }
+    if (url.hostname === 'routing.openstreetmap.de') routingCalls += 1;
+    throw new Error(`unexpected public map URL ${url}`);
+  };
+  const lookup = await estimateCommute({
+    candidates: [{
+      listing: makeListing({
+        id: 'fang:unknown-location',
+        latitude: null,
+        longitude: null,
+        community: '查无此小区',
+        businessArea: '查无此商圈',
+        district: '朝阳区',
+      }),
+    }],
+    commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'transit' },
+    fetchFn: fakeFetch,
+    respectRateLimits: false,
+  });
+  const info = lookup.byId.get('fang:unknown-location');
+  assert.equal(lookup.report.error, null);
+  assert.equal(lookup.report.distanceAvailable, 0);
+  assert.equal(lookup.report.checked, 0);
+  assert.match(lookup.report.routeEstimationError, /通勤\/直线距离未估算/);
+  assert.equal(lookup.report.precisionCounts.district, undefined);
+  assert.equal(info.straightLineDistanceMeters, undefined);
+  assert.equal(info.transitMinutes, undefined);
+  assert.match(info.message, /未能定位该房源/);
+  assert.equal(routingCalls, 0);
+  assert.ok(requested.filter((url) => url.hostname === 'photon.komoot.io').length >= 4);
+
+  // A target that was located is still P0-exact; only the unlocatable
+  // listing is left without a distance, and that alone must not block results.
+  const listed = makeListing({
+    id: 'fang:unknown-location',
+    latitude: null,
+    longitude: null,
+    community: '查无此小区',
+    businessArea: '查无此商圈',
+    district: '朝阳区',
+  });
+  const service = new RentalService({
+    searchSourceFn: sourceMock({ ke: [], fang: [listed], wellcee: [] }),
+    estimateCommuteFn: async () => lookup,
+    fetchImageFn: async () => ({ data: new Uint8Array([1]), mediaType: 'image/jpeg' }),
+  });
+  const result = await service.search('session-no-fake-district', {
+    criteria: {
+      budgetMax: 6000,
+      districts: ['朝阳区'],
+      primaryType: 'value',
+      commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'transit' },
+    },
+    pagesPerSource: 1,
+  }, { saveImage: async () => ({ attachmentId: 'sha256:unknown-location', mediaType: 'image/jpeg', bytes: 1, width: 1, height: 1 }) });
+  assert.equal(result.ok, true);
+  assert.equal(result.results.length, 1);
+  assert.equal(result.commuteReport.distanceAvailable, 0);
+  assert.equal(result.results[0].commuteTimes.straightLineDistanceMeters, null);
+  assert.equal(result.results[0].commuteTimes.transitMinutes, null);
+  assert.match(result.results[0].commuteText, /未估算|未核验/);
+  assert.ok(result.notices.some((text) => text.includes('没有候选取得可用的直线距离或通勤估算') && !text.includes('已改用目标地址的直线距离')));
+});
+
+test('keyless commute estimator backs off and retries Photon rate limits', async () => {
+  clearPublicGeocodeCache();
+  const points = {
+    '望京花园': [116.467, 40.0068],
+    '国贸': [116.4556, 39.907],
+    '测试小区': [116.48, 39.93],
+  };
+  let communityAttempts = 0;
+  const fakeFetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.hostname === 'photon.komoot.io') {
+      const q = url.searchParams.get('q');
+      if (q === '测试小区') {
+        communityAttempts += 1;
+        if (communityAttempts === 1) return new Response('rate limited', { status: 429 });
+      }
+      const coords = points[q];
+      return new Response(JSON.stringify(coords ? {
+        features: [{
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: coords },
+          properties: { name: q, city: '北京市', countrycode: 'CN', osm_value: 'residential' },
+        }],
+      } : { features: [] }), { status: 200 });
+    }
+    if (url.hostname === 'routing.openstreetmap.de') {
+      return new Response(JSON.stringify({ code: 'Ok', durations: [[600, 1200]], distances: [[5000, 8000]] }), { status: 200 });
+    }
+    throw new Error(`unexpected public map URL ${url}`);
+  };
+  const lookup = await estimateCommute({
+    candidates: [{ listing: makeListing({ id: 'ke:rate-retry', latitude: null, longitude: null, community: '测试小区' }) }],
+    commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'transit' },
+    fetchFn: fakeFetch,
+    respectRateLimits: false,
+  });
+  assert.equal(communityAttempts, 2);
+  assert.equal(lookup.report.checked, 1);
+  assert.equal(lookup.report.precisionCounts.community, 1);
+  assert.ok(lookup.byId.get('ke:rate-retry').straightLineDistanceMeters > 0);
+});
+
+test('keyless commute estimator counts listing coordinates as listing precision', async () => {
+  clearPublicGeocodeCache();
+  const points = {
+    '望京花园': [116.467, 40.0068],
+    '国贸': [116.4556, 39.907],
+  };
+  const photonQueries = [];
+  const fakeFetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.hostname === 'photon.komoot.io') {
+      const q = url.searchParams.get('q');
+      photonQueries.push(q);
+      const coords = points[q];
+      return new Response(JSON.stringify(coords ? {
+        features: [{
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: coords },
+          properties: { name: q, city: '北京市', countrycode: 'CN', osm_value: 'residential' },
+        }],
+      } : { features: [] }), { status: 200 });
+    }
+    if (url.hostname === 'routing.openstreetmap.de') {
+      return new Response(JSON.stringify({ code: 'Ok', durations: [[600, 1200]], distances: [[5000, 8000]] }), { status: 200 });
+    }
+    throw new Error(`unexpected public map URL ${url}`);
+  };
+  const lookup = await estimateCommute({
+    candidates: [{
+      listing: makeListing({
+        id: 'wellcee:direct-location',
+        latitude: 39.93,
+        longitude: 116.48,
+        community: '平台已给坐标的小区',
+      }),
+    }],
+    commute: { origin: '望京花园', destination: '国贸', anchor: 'work', mode: 'transit' },
+    fetchFn: fakeFetch,
+    respectRateLimits: false,
+  });
+  assert.equal(lookup.report.precisionCounts.listing, 1);
+  assert.equal(photonQueries.includes('平台已给坐标的小区'), false);
+  assert.equal(lookup.byId.get('wellcee:direct-location').locationPrecision, 'listing');
+  assert.equal(lookup.report.checked, 1);
+});
+
+test('explicit communities are a hard location constraint and never fall back to another district', async () => {
+  const criteria = applyCriteriaPatch(emptyCriteria(), { communities: ['望京花园西区'] });
+  assert.deepEqual(criteria.communities, ['望京花园西区']);
+  assert.equal(criteria.primaryType, 'value');
+  assert.equal(hasSearchSignal(criteria), true);
+  assert.ok(summarizeCriteria(criteria).includes('指定小区'));
+
+  const target = makeListing({ id: 'ke:target', community: '望京花园西区-3号楼', district: '朝阳区', businessArea: '望京' });
+  assert.equal(evaluateCandidate(target, criteria).excluded, false);
+
+  const genericSameCommunity = makeListing({ id: 'ke:generic', community: '望京花园', district: '朝阳区', businessArea: '望京' });
+  assert.equal(evaluateCandidate(genericSameCommunity, criteria).excluded, true);
+  assert.equal(evaluateCandidate(makeListing({ id: 'ke:same-area', community: '望京新城', businessArea: '望京' }), criteria).excluded, true);
+
+  const fengtai = makeListing({
+    id: 'ke:fengtai', community: '芳城园', district: '丰台区', businessArea: '方庄', title: '整租·方庄芳城园 1室1厅',
+  });
+  assert.equal(evaluateCandidate(fengtai, criteria).excluded, true);
+
+  const missingCommunity = makeListing({ id: 'wellcee:no-community', community: null, businessArea: null, district: '丰台区' });
+  const missingResult = evaluateCandidate(missingCommunity, criteria);
+  assert.equal(missingResult.excluded, true);
+  assert.match(missingResult.reason, /未提供小区名/);
+
+  // Safety net when a model mistakenly uses the broader businessAreas field for an exact community name:
+  // missing/irrelevant location metadata must not let an unrelated listing through.
+  const misrouted = applyCriteriaPatch(emptyCriteria(), { businessAreas: ['望京花园西区'] });
+  assert.equal(evaluateCandidate(fengtai, misrouted).excluded, true);
+  assert.equal(evaluateCandidate(missingCommunity, misrouted).excluded, true);
+  assert.equal(evaluateCandidate(target, misrouted).excluded, false);
+
+  const service = new RentalService({
+    config: {},
+    sourceIds: ['ke'],
+    searchSourceFn: sourceMock({ ke: [fengtai, missingCommunity, target] }),
+  });
+  const result = await service.search('community-session', { criteria: { communities: ['望京花园西区'] } });
+  assert.equal(result.status, 'ok');
+  assert.deepEqual(result.results.map((item) => item.listingId), ['ke:target']);
+  assert.equal(result.diagnostics.fetchedCount, 3);
+  assert.equal(result.diagnostics.matchedCount, 1);
+});
+
+test('an explicit community with no matching listing returns honest no_matches instead of irrelevant areas', async () => {
+  const fengtai = makeListing({
+    id: 'ke:fengtai', community: '芳城园', district: '丰台区', businessArea: '方庄', title: '整租·方庄芳城园',
+  });
+  const missingCommunity = makeListing({
+    id: 'wellcee:no-community', community: null, district: '丰台区', businessArea: null,
+    title: '整租·附近公寓',
+  });
+  const service = new RentalService({
+    config: {},
+    sourceIds: ['ke'],
+    searchSourceFn: sourceMock({ ke: [fengtai, missingCommunity] }),
+  });
+  const result = await service.search('community-empty-session', { criteria: { communities: ['望京花园西区'] } });
+  assert.equal(result.status, 'no_matches');
+  assert.deepEqual(result.results, []);
+  assert.match(result.message, /没有找到与指定小区/);
+  assert.match(result.message, /不要.*其他小区凑数|不用其他小区凑数/);
+});
+
+test('Beike apartment availability text is not misread as district, business area, or community', () => {
+  const html = `
+    <div class="content__list--item" data-house_code="826291" data-total="90000">
+      <a class="content__list--item--aside" href="/apartment/9830.html">
+        <img data-src="https://ke-image.ljcdn.com/wanjia/example.jpg.250x182.jpg">
+      </a>
+      <div class="content__list--item--main">
+        <p class="content__list--item--title"><a href="/apartment/9830.html">独栋·冠寓 北京酒仙桥店 开间</a></p>
+        <p class="content__list--item--des"><span class="room__left">仅剩2间</span><i>/</i>33.00㎡<i>/</i>2间在租<i>/</i>1室0厅1卫</p>
+        <span class="content__list--item-price"><em>4300</em> 元/月</span>
+      </div>
+    </div>`;
+  const [listing] = parseKeList(html, 1).listings;
+  assert.equal(listing.rent, 4300);
+  assert.equal(listing.area, 33);
+  assert.equal(listing.layout, '1室0厅1卫');
+  assert.equal(listing.district, null);
+  assert.equal(listing.businessArea, null);
+  assert.equal(listing.community, null);
+  assert.equal(evaluateCandidate(listing, applyCriteriaPatch(emptyCriteria(), { communities: ['仅剩2间'] })).excluded, true);
+});
+
+test('rent type and non-photo must-haves require affirmative evidence', () => {
+  const shared = applyCriteriaPatch(emptyCriteria(), { rentType: '合租' });
+  assert.equal(evaluateCandidate(makeListing({ rentType: '合租主卧' }), shared).excluded, false);
+  assert.equal(evaluateCandidate(makeListing({ rentType: '合租次卧' }), shared).excluded, false);
+  const unknownRent = evaluateCandidate(makeListing({ rentType: null }), shared);
+  assert.equal(unknownRent.excluded, true);
+  assert.match(unknownRent.reason, /租赁方式未标明/);
+  assert.equal(evaluateCandidate(makeListing({ rentType: '整租' }), shared).excluded, true);
+
+  const whole = applyCriteriaPatch(emptyCriteria(), { rentType: '整租' });
+  assert.equal(evaluateCandidate(makeListing({ rentType: '整租' }), whole).excluded, false);
+  assert.equal(evaluateCandidate(makeListing({ rentType: '合租主卧' }), whole).excluded, true);
+  assert.equal(evaluateCandidate(makeListing({ rentType: null }), whole).excluded, true);
+
+  const strict = applyCriteriaPatch(emptyCriteria(), { mustHave: ['近地铁', '有电梯'] });
+  const missingFacts = makeListing({ tags: [], floor: '中楼层（共6层）' });
+  const unconfirmed = evaluateCandidate(missingFacts, strict);
+  assert.equal(unconfirmed.excluded, true);
+  assert.match(unconfirmed.reason, /无法确认必须条件/);
+
+  const photoCheck = applyCriteriaPatch(emptyCriteria(), { mustHave: ['有客厅'] });
+  const unknownRoom = makeListing({
+    title: '整租·测试一居', layout: '1室0厅', livingRooms: 0, tags: [], description: '采光好',
+  });
+  const pendingPhoto = evaluateCandidate(unknownRoom, photoCheck);
+  assert.equal(pendingPhoto.excluded, false, '客厅 can still be established by inspecting photos');
+  assert.ok(pendingPhoto.cautions.some((text) => text.includes('待看图确认')));
+  assert.deepEqual(photoCheck.imageNeeds, ['living_room']);
+});
+
+test('estimated proximity stays dominant over the chosen secondary preference', () => {
+  const criteria = applyCriteriaPatch(emptyCriteria(), {
+    primaryType: 'quality',
+    commute: { destination: '国贸', anchor: 'work', mode: 'transit' },
+  });
+  const near = makeListing({
+    id: 'ke:near', title: '近处简装小房', rent: 4800, area: 30, bedrooms: 1, layout: '1室1厅1卫',
+    orientation: '北', tags: [], floor: '低楼层（共6层）',
+  });
+  const far = makeListing({
+    id: 'ke:far', title: '远处精装大房', rent: 2600, area: 100, bedrooms: 3, layout: '3室1厅1卫',
+    orientation: '南', tags: ['近地铁', '有电梯', '精装'], floor: '中楼层（共18层）',
+  });
+  const nearInfo = { estimated: true, straightLineDistanceMeters: 1500, transitMinutes: 18 };
+  const farInfo = { estimated: true, straightLineDistanceMeters: 12000, transitMinutes: 60 };
+  const commuteById = new Map([[near.id, nearInfo], [far.id, farInfo]]);
+  const evaluated = [
+    { ...evaluateCandidate(near, criteria, null, nearInfo), listing: near },
+    { ...evaluateCandidate(far, criteria, null, farInfo), listing: far },
+  ];
+  const ranked = rankCandidates(evaluated, criteria, null, commuteById);
+  assert.equal(ranked[0].listing.id, near.id);
+  assert.ok(ranked[0].commuteDistanceMeters < ranked[1].commuteDistanceMeters);
 });

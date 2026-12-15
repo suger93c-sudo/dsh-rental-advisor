@@ -1,7 +1,7 @@
 {
   "name": "dsh-rental-advisor",
-  "version": "1.2.0",
-  "description": "A Beijing rental advisor for DeepSeek Harness: searches public listings, compares them with transparent caveats, inspects listing images, and learns from conversational feedback.",
+  "version": "1.3.0",
+  "description": "A Beijing rental advisor for DeepSeek Harness: estimates commute context by default, searches public listings with strict location and budget filters, hides unverified requirements, embeds real listing photos, and refines results from conversational feedback.",
   "type": "module",
   "main": "./index.js",
   "exports": {
